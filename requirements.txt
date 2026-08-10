@@ -1,0 +1,14 @@
+langchain
+langchain-community
+langchain-openai
+langchain-text-splitters
+pypdf
+python-docx
+pandas
+faiss-cpu
+sentence-transformers
+streamlit
+python-dotenv
+langchain-ollama
+langchain-google-genai
+PyPDF2

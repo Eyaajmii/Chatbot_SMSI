@@ -1,0 +1,54 @@
+2026-08-06 10:57:48.387930,Quelle est la politique de gestion des mots de passe ?,"La politique de gestion des mots de passe comprend plusieurs éléments clés :
+
+1. **Changement de mot de passe à la première connexion** : Les utilisateurs doivent changer leur mot de passe lors de leur première connexion.
+2. **Changement régulier de mot de passe** : Les utilisateurs standards et les comptes à privilèges nominatifs doivent changer leur mot de passe au moins tous les 120 jours. En cas de soupçon, compromission, tentative d’attaque ou incident de sécurité, le changement de mot de passe doit être effectué immédiatement.
+3. **Enregistrement des anciens mots de passe** : Un enregistrement des anciens mots de passe doit être tenu à jour pour empêcher la réutilisation des 3 derniers mots de passe.
+4. **Non-affichage des mots de passe** : Les mots de passe ne doivent pas être affichés à l’écran lors de leur saisie.
+5. **Stockage sécurisé des mots de passe** : Les mots de passe ne doivent pas être stockés en clair et doivent être stockés sous forme hachée non réversible (avec sel). Lorsqu’ils sont transmis, les échanges doivent être protégés par un canal chiffré (ex. TLS).
+6. **Interdiction d’envoi de mots de passe en clair** : L’envoi de mots de passe en clair est interdit.
+
+Ces mesures visent à assurer la sécurité et la confidentialité des mots de passe, ainsi que à prévenir les accès non autorisés aux systèmes et aux données.","['D:\\StageComar\\chatbot_smsi\\corpus\\Comar & Hayett - Politique de gestion des mots de passe v2.1.docx', 'D:\\StageComar\\chatbot_smsi\\corpus\\Comar & Hayett- Politique d’Audit du Système d’Information v2.0.docx', 'D:\\StageComar\\chatbot_smsi\\corpus\\Comar & Hayett- Politique d’Audit du Système d’Information v2.0.docx']"
+2026-08-06 11:10:49.999498,Quelle est la politique du transfert de l'information,"La politique du transfert de l'information est de garantir la confidentialité et l'intégrité des données sensibles en mettant en œuvre les mesures suivantes :
+
+1. **Transfert verbal d'informations** : Les informations sensibles ne doivent être discutées que dans des espaces sécurisés, à l'écart de toute écoute non autorisée. Les appels téléphoniques ou discussions doivent être limités aux informations nécessaires.
+2. **Transfert moyennant des supports physiques** : Les employés et les prestataires doivent respecter les règles relatives au transfert d'information et signaler toute violation ou vulnérabilité.
+
+Les responsabilités sont réparties entre :
+
+* **Employés et prestataires** : Doivent respecter les règles relatives au transfert d'information et signaler toute violation ou vulnérabilité.
+* **Responsable de la sécurité de l'information** : Surveille la conformité de la politique, effectue des audits réguliers et forme le personnel aux bonnes pratiques de sécurité.
+
+L'objectif est de protéger les données sensibles et de prévenir toute violation ou vulnérabilité.","[""Comar & Hayett- Politique de transfert de l'information v2.0.docx"", ""Comar - Politique de transfert de l'information v2.0.docx"", ""Hayett - Politique de transfert de l'information v2.0.docx""]"
+2026-08-06 11:31:22.158106,Politique de conservation des données?,"La politique de conservation des données est définie par COMAR Assurances & Hayett pour la conservation des données au niveau de son Système d'Information (SI). Les règles de conservation des données sont listées dans un document qui définit les critères de conservation, les durées de conservation et les modalités de destruction des données.
+
+Selon les informations disponibles, les durées de conservation des données sont définies en fonction de plusieurs critères et peuvent être suivies dans un calendrier de conservation des données. Les données peuvent être conservées pour une durée définie, anonymisées ou détruites conformément à la politique de conservation des données et aux dispositions contractuelles.
+
+En cas de recours à des sous-traitants ayant accès à des données à caractère personnel et/ou à des données sensibles, COMAR Assurances & Hayett doit s'assurer que des clauses contractuelles sont en place pour encadrer la gestion et la destruction des documents. Les documents en possession du sous-traitant doivent être détruits conformément à la politique de conservation des données, sauf si une obligation légale spécifique impose leur conservation.","['Comar & Hayett - Politique de conservation des données v2.0.docx', 'Comar & Hayett - Politique de conservation des données v2.0.docx', 'Comar & Hayett - Politique de conservation des données v2.0.docx']"2026-08-06 13:19:00.667450,donner les politiques du gestion des mots de passe ?,"Voici les politiques de gestion des mots de passe mentionnées dans le texte :
+
+1. **Changement de mot de passe à la première connexion** : Les utilisateurs doivent changer leur mot de passe à la première connexion.
+2. **Changement régulier de mot de passe** : Les utilisateurs standards et les comptes à privilèges nominatifs doivent changer leur mot de passe au moins tous les 120 jours.
+3. **Enregistrement des anciens mots de passe** : Un enregistrement des anciens mots de passe doit être tenu pour empêcher la réutilisation des 3 derniers mots de passe.
+4. **Non-affichage des mots de passe** : Les mots de passe ne doivent pas être affichés à l'écran lors de leur saisie.
+5. **Stockage sécurisé des mots de passe** : Les mots de passe ne doivent pas être stockés en clair et doivent être stockés sous forme hachée non réversible (avec sel).
+6. **Transmission sécurisée des mots de passe** : Les échanges de mots de passe doivent être protégés par un canal chiffré (ex. TLS) et l'envoi de mots de passe en clair est interdit.
+7. **Complexité des mots de passe** : Les mots de passe doivent répondre à des exigences de complexité (non spécifiées dans le texte).
+8. **Expiration périodique des mots de passe** : Les mots de passe doivent expirer périodiquement (tous les 120 jours pour les utilisateurs standards et les comptes à privilèges nominatifs).","['Comar & Hayett - Politique de gestion des mots de passe v2.1.docx', 'Comar & Hayett- Politique d’Audit du Système d’Information v2.0.docx', 'Comar - Politique de gestion des actifs v2.0.docx']"
+2026-08-07 09:32:57.279378,donner les politiques des personnels ? ,"D'après le texte fourni, les politiques relatives aux personnels sont les suivantes :
+
+1. **Formation et Sensibilisation** : Les employés doivent être formés aux bonnes pratiques de gestion des actifs et des campagnes de sensibilisation doivent être menées régulièrement.
+2. **Contrôle et Amélioration Continue** : Des audits réguliers doivent être réalisés pour vérifier la conformité et l’efficacité des mesures de gestion des actifs.
+3. **Responsabilités** : Chaque responsable hiérarchique doit s’assurer que ses collaborateurs ont restitué la totalité des actifs en leur possession avant leur départ.
+4. **Période de préavis** : La Compagnie doit vérifier que les collaborateurs et les contractants quittant l’organisation ne procèdent pas à des copies non autorisées d’informations utiles.
+5. **Exceptions** : Tout écart par rapport à la politique de sécurité doit être remonté et justifié auprès du RSSI (Responsable de la Sécurité des Systèmes d'Information).
+
+Ces politiques visent à garantir que le personnel possède les compétences, la sensibilisation et le comportement appropriés pour protéger l'information et à favoriser une culture organisationnelle axée sur la sécurité.","[""Comar  Hayett- Politique de l'utilisation des services en nuage v 2.1.docx"", 'Comar - Politique de gestion des actifs v2.0.docx', ""Comar & Hayett - Politique de gestion des RH liée à la sécurité de l'information v2.0.docx""]"
+2026-08-10 07:28:58.692215,quelles est la politiques des mots de passe ? ,"La politique des mots de passe est la suivante :
+
+1. **Changement de mot de passe à la première connexion** : Les utilisateurs doivent changer leur mot de passe lors de leur première connexion.
+2. **Changement régulier de mot de passe** : Les utilisateurs standards et les comptes à privilèges nominatifs doivent changer leur mot de passe au moins tous les 120 jours. En cas de soupçon, compromission, tentative d’attaque ou incident de sécurité, le changement de mot de passe doit être effectué immédiatement.
+3. **Enregistrement des anciens mots de passe** : Un enregistrement des anciens mots de passe doit être tenu à jour et les utilisateurs ne doivent pas être autorisés à réutiliser leurs 3 derniers mots de passe.
+4. **Saisie de mot de passe** : Les mots de passe ne doivent pas être affichés à l’écran lors de leur saisie.
+5. **Stockage des mots de passe** : Les mots de passe ne doivent pas être stockés en clair et doivent être stockés sous forme hachée non réversible (avec sel).
+6. **Transmission des mots de passe** : Les échanges de mots de passe doivent être protégés par un canal chiffré (ex. TLS) et l’envoi de mots de passe en clair est interdit.
+
+Ces règles visent à assurer la sécurité et la confidentialité des mots de passe.","['Comar & Hayett - Politique de gestion des mots de passe v2.1.docx', 'Comar & Hayett- Politique d’Audit du Système d’Information v2.0.docx', 'Comar & Hayett - Politique de gestion des mots de passe v2.1.docx']"
