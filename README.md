@@ -1,7 +1,5 @@
 # Projet Chatbot Intelligent SMSI
-
 ## 1. Présentation du Projet
-
 Ce projet consiste à développer un **Proof of Concept (POC)** d’un chatbot intelligent capable d’interroger la base documentaire du **Système de Management de la Sécurité de l'Information (SMSI)** [3].
 
 L'objectif est de faciliter l'accès aux politiques, procédures et règles de sécurité (ISO/IEC 27001) via une interaction en langage naturel, tout en garantissant des **réponses sourcées et vérifiables** [6, 7].
@@ -17,7 +15,6 @@ Le chatbot utilise une architecture **RAG (Retrieval-Augmented Generation)** pou
 
 ## 3. Structure du Projet
 
-```text
 PROJET_CHAT_SMSI/
 ├── corpus/        # Documents PDF/Word anonymisés
 ├── data/vector_store/  # Index vectoriel FAISS
@@ -27,4 +24,3 @@ PROJET_CHAT_SMSI/
 │   ├── utils.py        #Journalisation minimale
 ├── app/                # Interface utilisateur (Streamlit)
 └── logs/usage_logs.csv               # Traces des interactions (usage_logs.csv)
-```
