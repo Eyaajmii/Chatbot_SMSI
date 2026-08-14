@@ -1,6 +1,12 @@
 import os
+import shutil
 import PyPDF2
 from docx import Document
+from requests import Session
+
+from src.config import CORPUS_DIR
+from src import db_service
+from src.update_index import update_faiss
 
 
 def load_document(file_path):
@@ -68,3 +74,25 @@ def split_text(text):
 
 
     return chunks
+
+#Ajouter docs dans la base
+def ajouter_document(db:Session,uploaded_file_path:str,nom_fichier:str)->Document:
+    os.makedirs(CORPUS_DIR, exist_ok=True)
+    destination = os.path.join(CORPUS_DIR, nom_fichier)
+    shutil.copy(uploaded_file_path, destination)
+ 
+    texte = load_document(destination)
+    chunks = split_text(texte)
+    update_faiss(chunks, source=nom_fichier)
+ 
+    return db_service.add_document(db, nom_fichier=nom_fichier, chemin_fichier=destination)
+#liste docs
+def liste_docs(db: Session, statut: str = None):
+    if os.path.isdir(CORPUS_DIR):
+        noms_en_base = {d.nom_fichier for d in db_service.get_documents(db)}
+        for nom_fichier in os.listdir(CORPUS_DIR):
+            chemin = os.path.join(CORPUS_DIR, nom_fichier)
+            if os.path.isfile(chemin) and nom_fichier not in noms_en_base:
+                db_service.add_document(db, nom_fichier=nom_fichier, chemin_fichier=chemin)
+ 
+    return db_service.get_documents(db)

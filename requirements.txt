@@ -12,3 +12,10 @@ python-dotenv
 langchain-ollama
 langchain-google-genai
 PyPDF2
+PYJWT
+streamlit-navigation-bar
+presidio-analyzer 
+presidio-anonymizer 
+spacy
+fastapi 
+uvicorn

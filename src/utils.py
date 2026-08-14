@@ -15,3 +15,9 @@ def log_interaction(question, answer, sources):
     df.to_csv(LOG_FILE, mode='a', index=False, header=not os.path.exists(LOG_FILE))
 if __name__ == "__main__":
     log_interaction()
+    
+def generer_titre(query: str, max_len: int = 50) -> str:
+    titre = query.strip()
+    if len(titre) > max_len:
+        titre = titre[:max_len].rsplit(" ", 1)[0] + "..."
+    return titre
