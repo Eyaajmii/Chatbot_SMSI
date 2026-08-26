@@ -85,6 +85,7 @@ def get_dashboard_stats(db: Session) -> dict:
         .limit(5)
         .all()
     )
+    nb_docs = (db.query(func.count(Document.id)).scalar() or 0)
  
     return {
         "nombre_questions": total_questions,
@@ -93,4 +94,6 @@ def get_dashboard_stats(db: Session) -> dict:
         ),
         "questions_sans_reponse_fiable": nb_sans_reponse,
         "themes_populaires": [{"theme": t, "nb": n} for t, n in themes],
+        "nombre_documents":nb_docs
+        
     }

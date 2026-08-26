@@ -1,12 +1,28 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { listConversations, createConversation, deleteIfEmpty } from "../../services/conversation";
+import {
+  getConversations,
+  createConversation,
+  deleteConversationIfEmpty,
+} from "../../services/conversations";
 import { logout, getCurrentUser } from "../../services/auth";
 import { grouperParDate } from "../groupByDate";
-import "../layout/sidebar.css";
+import {
+  IconChevronLeft,
+  IconChevronRight,
+  IconPlus,
+  IconFolder,
+  IconChart,
+  IconFilePlus,
+  IconSettings,
+  IconLogout,
+} from "./icons";
+import "./sidebar.css";
 
 export default function Sidebar() {
   const [conversations, setConversations] = useState([]);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
   const navigate = useNavigate();
   const { conversationId } = useParams();
   const user = getCurrentUser();
@@ -16,82 +32,174 @@ export default function Sidebar() {
   }, []);
 
   async function chargerConversations() {
-    const res = await getConversations();
-    setConversations(res.data);
+    try {
+      const res = await getConversations();
+      setConversations(res.data);
+    } catch (err) {
+      console.error("Erreur chargement conversations :", err);
+    }
   }
-  
+
   async function handleNouvelleConversation() {
-    await deleteConversationIfEmpty(conversationId);
-    const res = await createConversation();
-    await chargerConversations();
-    navigate(`/chat/${res.data.id}`);
+    try {
+      if (conversationId) {
+        await deleteConversationIfEmpty(conversationId);
+      }
+      const res = await createConversation();
+      await chargerConversations();
+      navigate(`/chat/${res.data.id}`);
+    } catch (err) {
+      console.error("Erreur création conversation :", err);
+    }
+  }
+
+  async function handleDeconnexion() {
+    try {
+      if (conversationId) {
+        await deleteConversationIfEmpty(conversationId);
+      }
+    } catch (err) {
+      console.error("Erreur nettoyage conversation :", err);
+    } finally {
+      await logout();
+      window.location.href = "/login";
+    }
   }
 
   function handleOuvrirConversation(id) {
     navigate(`/chat/${id}`);
   }
 
-  async function handleDeconnexion() {
-    await deleteIfEmpty(conversationId);
-    logout();
-    navigate("/login");
-  }
-
   const groupes = grouperParDate(conversations);
+  const initiales = (user?.nom_utilisateur || "?").slice(0, 2).toUpperCase();
+  const isAdmin = user?.role?.toLowerCase() === "administrateur";
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isCollapsed ? "sidebar-collapsed" : ""}`}>
+
       <div className="sidebar-header">
-        <h3>🛡️ SMSI Chatbot</h3>
-        <p className="sidebar-caption">ISO 27001 · EBIOS RM</p>
-      </div>
-
-      <hr />
-
-      <button className="btn-primary btn-block" onClick={handleNouvelleConversation}>
-        ➕ Nouvelle conversation
-      </button>
-
-      <hr />
-
-      <div className="sidebar-conversations">
-        {Object.entries(groupes).map(([cle, convs]) => (
-          <div key={cle}>
-            <p className="sidebar-caption">{cle}</p>
-            {convs.map((conv) => (
-              <button
-                key={conv.id}
-                className={`btn-block ${String(conversationId) === String(conv.id) ? "btn-primary" : "btn-secondary"}`}
-                onClick={() => handleOuvrirConversation(conv.id)}
-              >
-                💬 {conv.titre || "Nouvelle conversation"}
-              </button>
-            ))}
+        {!isCollapsed && (
+          <div className="sidebar-brand">
+            <div className="brand-logo">
+              <img src="/images/logo_comar.png" alt="COMAR HAYETT Assurances" />
+            </div>
+            <div className="brand-content">
+              <h1 className="brand-title">SMSI Chatbot</h1>
+              <p className="brand-sub">Sécurité des Systèmes d'Information</p>
+            </div>
           </div>
-        ))}
-      </div>
+        )}
 
-      <hr />
+        {isCollapsed && (
+          <div className="collapsed-logo">
+            <img src="/images/logo_comar.png" alt="COMAR" />
+          </div>
+        )}
 
-      {user?.role === "Administrateur" && (
-        <div className="sidebar-links">
-          <a onClick={() => navigate("/documents")}>📚 Tous les documents</a>
-          <a onClick={() => navigate("/dashboard")}>📊 Dashboard</a>
-          <a onClick={() => navigate("/documents/new")}>➕ Nouveau document</a>
-        </div>
-      )}
-
-      <hr />
-
-      <div className="sidebar-footer">
-        <div>
-          <strong>{user?.nom_utilisateur}</strong>
-          <p className="sidebar-caption">{user?.role}</p>
-        </div>
-        <button className="btn-icon" title="Déconnexion" onClick={handleDeconnexion}>
-          🚪
+        <button
+          className="sidebar-toggle"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          title={isCollapsed ? "Ouvrir la barre latérale" : "Fermer la barre latérale"}
+        >
+          {isCollapsed ? <IconChevronRight /> : <IconChevronLeft />}
         </button>
       </div>
+
+      {/* NOUVELLE CONVERSATION */}
+      <button
+        className="btn-new"
+        onClick={handleNouvelleConversation}
+        title={isCollapsed ? "Nouvelle conversation" : ""}
+      >
+        <span className="btn-new-icon"><IconPlus /></span>
+        {!isCollapsed && <span>Nouvelle conversation</span>}
+      </button>
+
+      {/* CONVERSATIONS */}
+      <nav className="sidebar-conversations">
+        {Object.keys(groupes).length === 0 && !isCollapsed && (
+          <p className="empty-hint">Aucune conversation pour l'instant.</p>
+        )}
+
+        {Object.entries(groupes).map(([cle, convs]) => (
+          <div className="conv-group" key={cle}>
+            {!isCollapsed && <p className="conv-group-label">{cle}</p>}
+
+            {convs.map((conv) => {
+              const actif = String(conversationId) === String(conv.id);
+              return (
+                <button
+                  key={conv.id}
+                  className={`conv-item ${actif ? "is-active" : ""}`}
+                  onClick={() => handleOuvrirConversation(conv.id)}
+                  title={isCollapsed ? conv.titre || "Nouvelle conversation" : ""}
+                >
+                  <span className={`conv-dot ${actif ? "is-active" : ""}`} />
+                  {!isCollapsed && (
+                    <span className="conv-title">{conv.titre || "Nouvelle conversation"}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      {/* ADMINISTRATION */}
+      {isAdmin && (
+        <nav className="sidebar-admin">
+          {!isCollapsed && (
+            <div className="admin-title">
+              <IconSettings />
+              <span>Administration</span>
+            </div>
+          )}
+
+          <button
+            className="admin-link"
+            onClick={() => navigate("/documents")}
+            title={isCollapsed ? "Tous les documents" : ""}
+          >
+            <span className="admin-icon"><IconFolder /></span>
+            {!isCollapsed && <span>Tous les documents</span>}
+          </button>
+
+          <button
+            className="admin-link"
+            onClick={() => navigate("/dashboard")}
+            title={isCollapsed ? "Dashboard" : ""}
+          >
+            <span className="admin-icon"><IconChart /></span>
+            {!isCollapsed && <span>Dashboard</span>}
+          </button>
+
+          <button
+            className="admin-link"
+            onClick={() => navigate("/documents/new")}
+            title={isCollapsed ? "Nouveau document" : ""}
+          >
+            <span className="admin-icon"><IconFilePlus /></span>
+            {!isCollapsed && <span>Nouveau document</span>}
+          </button>
+        </nav>
+      )}
+
+      {/* FOOTER */}
+      <div className="sidebar-footer">
+        <div className="avatar">{initiales}</div>
+
+        {!isCollapsed && (
+          <div className="footer-user">
+            <strong>{user?.nom_utilisateur || "Invité"}</strong>
+            <span className="footer-role">{user?.role || "Utilisateur"}</span>
+          </div>
+        )}
+
+        <button className="btn-logout" title="Déconnexion" onClick={handleDeconnexion}>
+          <IconLogout />
+        </button>
+      </div>
+
     </aside>
   );
 }

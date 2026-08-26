@@ -11,7 +11,7 @@ from collections import Counter
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 class ChatRequest(BaseModel):
-    conversation_id: int
+    conversation_id: str
     query: str
 
 @router.post("")
@@ -22,17 +22,32 @@ def chat(payload: ChatRequest, db=Depends(get_db), user=Depends(get_current_user
 
     answer, sources = get_answer(payload.query, db=db, conversation_id=payload.conversation_id, user_id=user.id)
 
-    source_names = [os.path.basename(doc.metadata.get("source", "Inconnu")) for doc in sources]
+    """source_names = [os.path.basename(doc.metadata.get("source", "Inconnu")) for doc in sources]
     counts = Counter(source_names)
 
-    log_interaction(payload.query, answer, str(source_names))
+    log_interaction(payload.query, answer, str(source_names))"""
+    sources_par_fichier = {}
+    for doc in sources:
+        nom = os.path.basename(doc.metadata.get("source", "Inconnu"))
+        extrait = {
+            "texte": doc.page_content.strip()[:500],
+            "page": doc.metadata.get("page"),
+        }
+        if nom not in sources_par_fichier:
+            sources_par_fichier[nom] = {"nom": nom, "extraits": []}
+        sources_par_fichier[nom]["extraits"].append(extrait)
+
+    sources_reponse = list(sources_par_fichier.values())
+
+    log_interaction(payload.query, answer, str([s["nom"] for s in sources_reponse]))
 
     return {
         "answer": answer,
-        "sources": [{"nom": nom, "occurrences": n} for nom, n in counts.items()],
+        #"sources": [{"nom": nom, "occurrences": n} for nom, n in counts.items()],
+        "sources":sources_reponse,
     }
 
 @router.get("/{conversation_id}/messages")
-def get_messages(conversation_id: int, db=Depends(get_db), user=Depends(get_current_user)):
-    historique = db.query(Message).filter(Message.conversation_id == conversation_id).order_by(Message.id).all()
+def get_messages(conversation_id: str, db=Depends(get_db), user=Depends(get_current_user)):
+    historique = db.query(Message).filter(Message.conversation_id == conversation_id).order_by(Message.date_creation.asc()).all()
     return [{"role": m.role, "contenu": m.contenu, "source": getattr(m, "source", None)} for m in historique]

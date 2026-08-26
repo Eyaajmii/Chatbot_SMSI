@@ -14,6 +14,8 @@ def create_conversation(db=Depends(get_db), user=Depends(get_current_user)):
     conv = db_service.create_conversation(db, user_id=user.id, titre="Nouvelle Conversation")
     return {"id": conv.id, "titre": conv.titre}
 @router.delete("/{conversation_id}/if-empty")
-def delete_if_empty(conversation_id: int, db=Depends(get_db), user=Depends(get_current_user)):
-    db_service.supprimer_si_vide(db, conversation_id)
-    return {"ok": True}
+def delete_if_empty(conversation_id: str, db=Depends(get_db), user=Depends(get_current_user)):
+    print(f"[DELETE if-empty] user={user.id} conversation_id={conversation_id}")
+    supprime = db_service.supprimer_si_vide(db, conversation_id)
+    print(f"[DELETE if-empty] résultat supprime={supprime}")
+    return {"ok": True, "supprime": supprime}

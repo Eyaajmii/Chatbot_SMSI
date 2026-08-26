@@ -3,6 +3,8 @@ import os
 # Chemins
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS_DIR = os.path.join(BASE_DIR, "corpus")
+CORPUS_Exemple = os.path.join(BASE_DIR, "exemple_corpus")
+
 VECTOR_STORE_DIR = os.path.join(BASE_DIR, "data", "vector_store", "faiss_index")
 LOG_FILE = os.path.join(BASE_DIR, "logs", "usage_logs.csv")
 

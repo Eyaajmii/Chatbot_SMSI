@@ -25,3 +25,9 @@ def me(user: User = Depends(get_current_user)):
         "nom_utilisateur": user.nom_utilisateur,
         "role": user.role,
     }
+@router.post("/logout")
+def logout(user: User = Depends(get_current_user), db=Depends(get_db)):
+    #révoquer ou supprimer le token en base de données si nécessaire
+    # auth.revoke_token(db, user.id) 
+    return {"message": "Déconnexion réussie"}
+  

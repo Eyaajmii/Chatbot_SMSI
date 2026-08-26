@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/login";
-import Sidebar from "./components/Sidebar";
-import AppRoutes from "./AppRoutes";
+import Sidebar from "./components/layout/sidebar";
+import AppRoutes from "./routes/AppRoutes";
 import api from "./api";
 
 import "./App.css";

@@ -1,124 +1,232 @@
 import re
-import logging
+from collections import defaultdict
+
+import spacy
+from presidio_analyzer import (
+    AnalyzerEngine,
+    Pattern,
+    PatternRecognizer,
+    RecognizerRegistry,
+)
+from presidio_analyzer.nlp_engine import NlpEngineProvider
+
 from pathlib import Path
-
-from presidio_analyzer import AnalyzerEngine
-from presidio_anonymizer import AnonymizerEngine
-from presidio_anonymizer.entities import OperatorConfig
-
-logger = logging.getLogger(__name__)
 
 KEYWORDS_FILE = Path(__file__).parent / "company_keywords.txt"
 
-PII_ENTITIES = [
-    "PERSON",
-    "EMAIL_ADDRESS",
-    "PHONE_NUMBER",
-    "LOCATION",
-    "IP_ADDRESS",
-    "IBAN_CODE",
-    "CREDIT_CARD",
-]
-
-_analyzer = None
-_anonymizer = None
-
-
-def _get_engines():
-    """Charge Presidio + le modèle spaCy français une seule fois (lazy init)."""
-    global _analyzer, _anonymizer
-    if _analyzer is None:
-        from presidio_analyzer.nlp_engine import NlpEngineProvider
-
-        nlp_config = {
-            "nlp_engine_name": "spacy",
-            "models": [{"lang_code": "fr", "model_name": "fr_core_news_lg"}],
-        }
-        nlp_engine = NlpEngineProvider(nlp_configuration=nlp_config).create_engine()
-        _analyzer = AnalyzerEngine(nlp_engine=nlp_engine, supported_languages=["fr"])
-        _anonymizer = AnonymizerEngine()
-    return _analyzer, _anonymizer
-
 
 def _load_company_keywords():
-    """Charge la liste des mots-clés d'entreprise depuis company_keywords.txt."""
     if not KEYWORDS_FILE.exists():
-        logger.warning("Fichier %s introuvable, aucun mot-clé entreprise chargé.", KEYWORDS_FILE)
         return []
-
-    keywords = []
     with open(KEYWORDS_FILE, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#"):
-                keywords.append(line)
-    return keywords
+        return [line.strip() for line in f if line.strip() and not line.startswith("#")]
 
 
-_COMPANY_KEYWORDS = _load_company_keywords()
-# Tri par longueur décroissante pour éviter qu'un mot-clé court écrase un mot-clé
-# plus long qui le contient (ex: "RH" ne doit pas casser "ApplicationRH-Interne")
-_COMPANY_KEYWORDS_SORTED = sorted(_COMPANY_KEYWORDS, key=len, reverse=True)
-_KEYWORDS_PATTERN = None
-if _COMPANY_KEYWORDS_SORTED:
-    _KEYWORDS_PATTERN = re.compile(
-        "|".join(re.escape(k) for k in _COMPANY_KEYWORDS_SORTED),
-        flags=re.IGNORECASE,
+_COMPANY_KEYWORDS_SORTED = sorted(_load_company_keywords(), key=len, reverse=True)
+_KEYWORDS_PATTERN = (
+    re.compile(
+        "|".join(re.escape(k) for k in _COMPANY_KEYWORDS_SORTED), flags=re.IGNORECASE
     )
+    if _COMPANY_KEYWORDS_SORTED
+    else None
+)
 
-
-# ---------------------------------------------------------------------------
-# Fonctions d'anonymisation
-# ---------------------------------------------------------------------------
 
 def mask_company_keywords(text: str) -> str:
-    """Remplace tous les mots-clés d'entreprise (liste noire) par [ENTREPRISE]."""
     if not _KEYWORDS_PATTERN:
         return text
     return _KEYWORDS_PATTERN.sub("[ENTREPRISE]", text)
 
+# FROM HUGGINGFACE
+print("Chargement du modèle spaCy (fr_core_news_ms)...")
+_NLP = spacy.load("ms")
 
-def mask_pii(text: str) -> str:
-    """Détecte et masque les données personnelles via Presidio."""
-    if not text or not text.strip():
-        return text
+configuration = {
+    "nlp_engine_name": "spacy",
+    "models": [{"lang_code": "fr", "model_name": "ms"}],
+}
+provider = NlpEngineProvider(nlp_configuration=configuration)
+nlp_engine = provider.create_engine()
 
-    analyzer, anonymizer = _get_engines()
+registry = RecognizerRegistry(supported_languages=["fr"])
+try:
+    registry.load_predefined_recognizers(languages=["fr"], nlp_engine=nlp_engine)
+except TypeError:
+    registry.load_predefined_recognizers(nlp_engine=nlp_engine)
+    registry.supported_languages = ["fr"]
 
-    results = analyzer.analyze(text=text, language="fr", entities=PII_ENTITIES)
-    if not results:
-        return text
+email_recognizer = PatternRecognizer(
+    supported_entity="EMAIL_ADDRESS",
+    patterns=[
+        Pattern(
+            name="email",
+            regex=r"\b[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[A-Za-z]{2,}\b",
+            score=0.85,
+        )
+    ],
+    supported_language="fr",
+)
 
-    operators = {entity: OperatorConfig("replace", {"new_value": f"[{entity}]"}) for entity in PII_ENTITIES}
+phone_recognizer = PatternRecognizer(
+    supported_entity="PHONE_NUMBER",
+    patterns=[
+        Pattern(
+            name="phone_fr",
+            regex=r"(?:(?:\+|00)33[\s.\-]?|0)[1-9](?:[\s.\-]?\d{2}){4}",
+            score=0.7,
+        )
+    ],
+    supported_language="fr",
+)
 
-    anonymized = anonymizer.anonymize(text=text, analyzer_results=results, operators=operators)
-    return anonymized.text
+iban_recognizer = PatternRecognizer(
+    supported_entity="IBAN_CODE",
+    patterns=[
+        Pattern(name="iban_fr", regex=r"\bFR\d{2}[\sA-Z0-9]{20,27}\b", score=0.85)
+    ],
+    supported_language="fr",
+)
+
+siret_recognizer = PatternRecognizer(
+    supported_entity="FR_SIRET",
+    patterns=[
+        Pattern(name="siret", regex=r"\b\d{3}\s?\d{3}\s?\d{3}\s?\d{5}\b", score=0.75)
+    ],
+    supported_language="fr",
+)
+
+for recognizer in [
+    email_recognizer,
+    phone_recognizer,
+    iban_recognizer,
+    siret_recognizer,
+]:
+    registry.add_recognizer(recognizer)
+
+analyzer = AnalyzerEngine(
+    registry=registry,
+    nlp_engine=nlp_engine,
+    supported_languages=["fr"],
+)
+
+ENTITY_MAP = {
+    "PERSON": "PERSON",
+    "EMAIL_ADDRESS": "EMAIL_ADDRESS",
+    "PHONE_NUMBER": "PHONE_NUMBER",
+    "LOCATION": "LOCATION",
+    "IBAN_CODE": "IBAN_CODE",
+    "FR_SIRET": "FR_SIRET",
+}
+
+print("Modèle et analyzer prêts.")
 
 
-def anonymize_text(text: str) -> str:
-    """Applique les deux couches d'anonymisation sur un texte brut."""
+def add_lowercase_person_boost(text, results):
+    occupied = [(r.start, r.end) for r in results]
+    extra = []
+    for ent in _NLP(text).ents:
+        if ent.label_ in {"PER", "PERSON"}:
+            s, e = ent.start_char, ent.end_char
+            overlaps = any(not (e <= os_ or s >= oe) for os_, oe in occupied)
+            if not overlaps:
+
+                class SimpleResult:
+                    def __init__(self, start, end, entity_type, score):
+                        self.start = start
+                        self.end = end
+                        self.entity_type = entity_type
+                        self.score = score
+
+                extra.append(SimpleResult(s, e, "PERSON", 0.55))
+    return list(results) + extra
+
+
+def stable_placeholder(entity_type, index):
+    return f"[{entity_type}_{index:03d}]"
+
+
+def anonymize_text(text, language="fr", boost_lowercase_person=True):
+    if language != "fr":
+        language = "fr"
+
     text = mask_company_keywords(text)
-    text = mask_pii(text)
-    return text
+
+    # 2. Détection PII via Presidio
+    results = analyzer.analyze(text=text, language=language)
+
+    if boost_lowercase_person:
+        results = add_lowercase_person_boost(text, results)
+
+    results = sorted(results, key=lambda r: (r.start, -(r.end - r.start)))
+
+    filtered = []
+    current_end = -1
+    for r in results:
+        if r.start >= current_end:
+            filtered.append(r)
+            current_end = r.end
+
+    counters = defaultdict(int)
+    mapping = {}
+    entities = []
+
+    new_text_parts = []
+    cursor = 0
+
+    for r in filtered:
+        raw_entity = getattr(r, "entity_type", "PII")
+        entity = ENTITY_MAP.get(raw_entity, raw_entity)
+        original_value = text[r.start : r.end]
+
+        counters[entity] += 1
+        placeholder = stable_placeholder(entity, counters[entity])
+
+        new_text_parts.append(text[cursor : r.start])
+        new_text_parts.append(placeholder)
+        cursor = r.end
+
+        mapping[placeholder] = original_value
+        entities.append(
+            {
+                "entity_type": entity,
+                "start": r.start,
+                "end": r.end,
+                "score": float(getattr(r, "score", 0.0)),
+                "text": original_value,
+                "placeholder": placeholder,
+            }
+        )
+
+    new_text_parts.append(text[cursor:])
+    anonymized = "".join(new_text_parts)
+
+    return {
+        "anonymized_text": anonymized,
+        "mapping": mapping,
+        "entities": entities,
+    }
 
 
-def anonymize_documents(documents):
-    """
-    Anonymise en place une liste de Document LangChain (documents avec .page_content).
-    Retourne la même liste, avec page_content modifié.
-    """
-    for doc in documents:
-        original_len = len(doc.page_content)
-        doc.page_content = anonymize_text(doc.page_content)
-        logger.debug("Document anonymisé (%d -> %d caractères)", original_len, len(doc.page_content))
+def restore_text(text, mapping):
+    restored = text
+    for placeholder in sorted(mapping.keys(), key=len, reverse=True):
+        restored = restored.replace(placeholder, mapping[placeholder])
+    return restored
+
+
+def anonymize_documents(documents, boost_lowercase_person=True):
+    for i, doc in enumerate(documents, start=1):
+        result = anonymize_text(
+            doc.page_content, boost_lowercase_person=boost_lowercase_person
+        )
+        doc.page_content = result["anonymized_text"]
+        doc.metadata["anonymization_mapping"] = result["mapping"]
+        if i % 20 == 0 or i == len(documents):
+            print(f"  {i}/{len(documents)} documents anonymisés...")
     return documents
 
 
 if __name__ == "__main__":
-    # Petit test rapide en ligne de commande
-    sample = (
-        "Contactez Jean Dupont au 06 12 34 56 78 ou jean.dupont@nomdelentreprise.com "
-        "pour toute question sur la politique SMSI de NomDeLEntreprise."
-    )
-    print("AVANT :", sample)
-    print("APRÈS :", anonymize_text(sample))
+    result = anonymize_text("COMAR&HAYETT Assurances")
+    print("APRÈS :", result["anonymized_text"])
+    print("MAPPING :", result["mapping"])
