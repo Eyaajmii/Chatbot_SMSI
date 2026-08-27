@@ -46,9 +46,15 @@
 
 /* SIDEBAR FERMÉE */
 
-.sidebar.sidebar-collapsed {
+
+.sidebar-collapsed {
   width: var(--sidebar-closed);
 }
+
+.sidebar-collapsed .sidebar-footer {
+  margin-top: auto;
+}
+
 
 /* =========================================================
    HEADER

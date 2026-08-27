@@ -1,260 +1,257 @@
-/* =========================================================
-   DASHBOARD SMSI - COMAR / HAYETT
-   ========================================================= */
+:root {
+  --comar-blue: #003b7a;
+  --comar-blue-dark: #062b55;
+  --comar-blue-light: #eaf3fb;
+  --comar-blue-hover: #07569f;
 
-   :root {
-    --comar-blue: #003b7a;
-    --comar-blue-dark: #062b55;
-    --comar-blue-light: #eaf3fb;
-    --comar-blue-hover: #07569f;
-  
-    --chat-bg: #f7f9fc;
-    --white: #ffffff;
-  
-    --text-dark: #172b4d;
-    --text-medium: #64748b;
-    --text-light: #94a3b8;
-  
-    --border: #e3eaf1;
-  }
-  
-  .dashboard-page {
-    min-height: 100vh;
-    background: var(--chat-bg);
-    padding: 36px 44px 60px;
-  }
-  
-  
-  /* =========================================================
-     HEADER
-     ========================================================= */
-  
-  .dashboard-header { margin-bottom: 28px; }
-  
-  .dashboard-eyebrow {
-    margin: 0 0 4px;
-    color: var(--comar-blue);
-    font-size: 11px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-  }
-  
-  .dashboard-header h1 {
-    margin: 0;
-    color: var(--text-dark);
-    font-size: 24px;
-    font-weight: 750;
-    letter-spacing: -0.4px;
-  }
-  
-  
-  /* =========================================================
-     LOADING
-     ========================================================= */
-  
-  .dashboard-loading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 60px 0;
-    justify-content: center;
-    color: var(--comar-blue);
-    font-size: 14px;
-    font-weight: 600;
-  }
-  
-  
-  /* =========================================================
-     MÉTRIQUES
-     ========================================================= */
-  
+  --chat-bg: #f7f9fc;
+  --white: #ffffff;
+
+  --text-dark: #172b4d;
+  --text-medium: #64748b;
+  --text-light: #94a3b8;
+
+  --border: #e3eaf1;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: var(--chat-bg);
+  padding: 36px 44px 60px;
+}
+
+.dashboard-header {
+  margin-bottom: 28px;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 4px;
+  color: var(--comar-blue);
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.dashboard-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 60px 0;
+  justify-content: center;
+  color: var(--comar-blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 1100px) {
   .metrics {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 36px;
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-  @media (max-width: 1100px) {
-    .metrics { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .metrics {
+    grid-template-columns: 1fr;
   }
-  @media (max-width: 560px) {
-    .metrics { grid-template-columns: 1fr; }
+}
+
+.metric-card {
+  --card-color: var(--comar-blue);
+  --card-bg: var(--comar-blue-light);
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+
+  box-shadow: 0 3px 12px rgba(0, 40, 80, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 40, 80, 0.09);
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  color: var(--card-color);
+  font-size: 18px;
+}
+
+.metric-blue {
+  --card-color: #003b7a;
+  --card-bg: #eaf3fb;
+}
+.metric-green {
+  --card-color: #0e9f6e;
+  --card-bg: #e7f9f1;
+}
+.metric-amber {
+  --card-color: #d97706;
+  --card-bg: #fef3e2;
+}
+.metric-purple {
+  --card-color: #7c3aed;
+  --card-bg: #f3edfd;
+}
+
+.metric-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.1;
+}
+
+.metric-label {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.dashboard-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 3px 12px rgba(0, 40, 80, 0.04);
+}
+
+.dashboard-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--text-dark);
+}
+
+.dashboard-section h2 svg {
+  color: var(--comar-blue);
+  font-size: 14px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bar-label {
+  width: 180px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  flex: 1;
+  height: 12px;
+  background: var(--chat-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.bar-c1 {
+  background: #003b7a;
+}
+.bar-c2 {
+  background: #0e9f6e;
+}
+.bar-c3 {
+  background: #d97706;
+}
+.bar-c4 {
+  background: #7c3aed;
+}
+.bar-c5 {
+  background: #db2777;
+}
+
+.bar-value {
+  width: 34px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-medium);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 0;
+  color: var(--text-light);
+}
+
+.empty-state svg {
+  font-size: 26px;
+  color: var(--border);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 13.5px;
+}
+@media (max-width: 700px) {
+  .dashboard-page {
+    padding: 24px 20px 50px;
   }
-  
-  .metric-card {
-    --card-color: var(--comar-blue);
-    --card-bg: var(--comar-blue-light);
-  
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-  
-    box-shadow: 0 3px 12px rgba(0, 40, 80, 0.05);
-    transition: transform .18s ease, box-shadow .18s ease;
+  .dashboard-header h1 {
+    font-size: 20px;
   }
-  
-  .metric-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0, 40, 80, 0.09);
-  }
-  
-  .metric-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--card-bg);
-    color: var(--card-color);
-    font-size: 18px;
-  }
-  
-  .metric-blue   { --card-color: #003b7a; --card-bg: #eaf3fb; }
-  .metric-green  { --card-color: #0e9f6e; --card-bg: #e7f9f1; }
-  .metric-amber  { --card-color: #d97706; --card-bg: #fef3e2; }
-  .metric-purple { --card-color: #7c3aed; --card-bg: #f3edfd; }
-  
-  .metric-value {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--text-dark);
-    line-height: 1.1;
-  }
-  
-  .metric-label {
-    margin: 4px 0 0;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-medium);
-  }
-  
-  
-  /* =========================================================
-     SECTIONS
-     ========================================================= */
-  
   .dashboard-section {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px 28px;
-    box-shadow: 0 3px 12px rgba(0, 40, 80, 0.04);
+    padding: 20px;
   }
-  
-  .dashboard-section h2 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 20px;
-    font-size: 15px;
-    font-weight: 750;
-    color: var(--text-dark);
-  }
-  
-  .dashboard-section h2 svg {
-    color: var(--comar-blue);
-    font-size: 14px;
-  }
-  
-  
-  /* =========================================================
-     BAR CHART
-     ========================================================= */
-  
-  .bar-chart {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  
-  .bar-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  
   .bar-label {
-    width: 180px;
-    flex-shrink: 0;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-dark);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    width: 120px;
+    font-size: 12px;
   }
-  
-  .bar-track {
-    flex: 1;
-    height: 12px;
-    background: var(--chat-bg);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width .4s ease;
-  }
-  
-  .bar-c1 { background: #003b7a; }
-  .bar-c2 { background: #0e9f6e; }
-  .bar-c3 { background: #d97706; }
-  .bar-c4 { background: #7c3aed; }
-  .bar-c5 { background: #db2777; }
-  
-  .bar-value {
-    width: 34px;
-    flex-shrink: 0;
-    text-align: right;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-medium);
-  }
-  
-  
-  /* =========================================================
-     ÉTAT VIDE
-     ========================================================= */
-  
-  .empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 40px 0;
-    color: var(--text-light);
-  }
-  
-  .empty-state svg {
-    font-size: 26px;
-    color: var(--border);
-  }
-  
-  .empty-state p {
-    margin: 0;
-    font-size: 13.5px;
-  }
-  
-  
-  /* =========================================================
-     RESPONSIVE
-     ========================================================= */
-  
-  @media (max-width: 700px) {
-    .dashboard-page { padding: 24px 20px 50px; }
-    .dashboard-header h1 { font-size: 20px; }
-    .dashboard-section { padding: 20px; }
-    .bar-label { width: 120px; font-size: 12px; }
-  }
+}

@@ -73,7 +73,6 @@ export default function Sidebar() {
 
   return (
     <aside className={`sidebar ${isCollapsed ? "sidebar-collapsed" : ""}`}>
-
       <div className="sidebar-header">
         {!isCollapsed && (
           <div className="sidebar-brand">
@@ -96,7 +95,11 @@ export default function Sidebar() {
         <button
           className="sidebar-toggle"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          title={isCollapsed ? "Ouvrir la barre latérale" : "Fermer la barre latérale"}
+          title={
+            isCollapsed
+              ? "Ouvrir la barre latérale"
+              : "Fermer la barre latérale"
+          }
         >
           {isCollapsed ? <IconChevronRight /> : <IconChevronLeft />}
         </button>
@@ -108,39 +111,45 @@ export default function Sidebar() {
         onClick={handleNouvelleConversation}
         title={isCollapsed ? "Nouvelle conversation" : ""}
       >
-        <span className="btn-new-icon"><IconPlus /></span>
+        <span className="btn-new-icon">
+          <IconPlus />
+        </span>
         {!isCollapsed && <span>Nouvelle conversation</span>}
       </button>
 
       {/* CONVERSATIONS */}
-      <nav className="sidebar-conversations">
-        {Object.keys(groupes).length === 0 && !isCollapsed && (
-          <p className="empty-hint">Aucune conversation pour l'instant.</p>
-        )}
+      {/* CONVERSATIONS */}
+      {!isCollapsed && (
+        <nav className="sidebar-conversations">
+          {Object.keys(groupes).length === 0 && (
+            <p className="empty-hint">Aucune conversation pour l'instant.</p>
+          )}
 
-        {Object.entries(groupes).map(([cle, convs]) => (
-          <div className="conv-group" key={cle}>
-            {!isCollapsed && <p className="conv-group-label">{cle}</p>}
+          {Object.entries(groupes).map(([cle, convs]) => (
+            <div className="conv-group" key={cle}>
+              <p className="conv-group-label">{cle}</p>
 
-            {convs.map((conv) => {
-              const actif = String(conversationId) === String(conv.id);
-              return (
-                <button
-                  key={conv.id}
-                  className={`conv-item ${actif ? "is-active" : ""}`}
-                  onClick={() => handleOuvrirConversation(conv.id)}
-                  title={isCollapsed ? conv.titre || "Nouvelle conversation" : ""}
-                >
-                  <span className={`conv-dot ${actif ? "is-active" : ""}`} />
-                  {!isCollapsed && (
-                    <span className="conv-title">{conv.titre || "Nouvelle conversation"}</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
+              {convs.map((conv) => {
+                const actif = String(conversationId) === String(conv.id);
+
+                return (
+                  <button
+                    key={conv.id}
+                    className={`conv-item ${actif ? "is-active" : ""}`}
+                    onClick={() => handleOuvrirConversation(conv.id)}
+                  >
+                    <span className={`conv-dot ${actif ? "is-active" : ""}`} />
+
+                    <span className="conv-title">
+                      {conv.titre || "Nouvelle conversation"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+      )}
 
       {/* ADMINISTRATION */}
       {isAdmin && (
@@ -157,7 +166,9 @@ export default function Sidebar() {
             onClick={() => navigate("/documents")}
             title={isCollapsed ? "Tous les documents" : ""}
           >
-            <span className="admin-icon"><IconFolder /></span>
+            <span className="admin-icon">
+              <IconFolder />
+            </span>
             {!isCollapsed && <span>Tous les documents</span>}
           </button>
 
@@ -166,7 +177,9 @@ export default function Sidebar() {
             onClick={() => navigate("/dashboard")}
             title={isCollapsed ? "Dashboard" : ""}
           >
-            <span className="admin-icon"><IconChart /></span>
+            <span className="admin-icon">
+              <IconChart />
+            </span>
             {!isCollapsed && <span>Dashboard</span>}
           </button>
 
@@ -175,7 +188,9 @@ export default function Sidebar() {
             onClick={() => navigate("/documents/new")}
             title={isCollapsed ? "Nouveau document" : ""}
           >
-            <span className="admin-icon"><IconFilePlus /></span>
+            <span className="admin-icon">
+              <IconFilePlus />
+            </span>
             {!isCollapsed && <span>Nouveau document</span>}
           </button>
         </nav>
@@ -192,11 +207,14 @@ export default function Sidebar() {
           </div>
         )}
 
-        <button className="btn-logout" title="Déconnexion" onClick={handleDeconnexion}>
+        <button
+          className="btn-logout"
+          title="Déconnexion"
+          onClick={handleDeconnexion}
+        >
           <IconLogout />
         </button>
       </div>
-
     </aside>
   );
 }
