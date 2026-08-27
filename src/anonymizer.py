@@ -1,6 +1,6 @@
 import re
 from collections import defaultdict
-
+from pathlib import Path
 import spacy
 from presidio_analyzer import (
     AnalyzerEngine,
@@ -9,8 +9,6 @@ from presidio_analyzer import (
     RecognizerRegistry,
 )
 from presidio_analyzer.nlp_engine import NlpEngineProvider
-
-from pathlib import Path
 
 KEYWORDS_FILE = Path(__file__).parent / "company_keywords.txt"
 
@@ -37,13 +35,16 @@ def mask_company_keywords(text: str) -> str:
         return text
     return _KEYWORDS_PATTERN.sub("[ENTREPRISE]", text)
 
-# FROM HUGGINGFACE
-print("Chargement du modèle spaCy (fr_core_news_ms)...")
-_NLP = spacy.load("ms")
+
+
+print("Chargement du modèle spaCy léger (fr_core_news_sm)...")
+
+
+_NLP = spacy.load("fr_core_news_sm", disable=["tok2vec", "parser", "attribute_ruler", "lemmatizer"])
 
 configuration = {
     "nlp_engine_name": "spacy",
-    "models": [{"lang_code": "fr", "model_name": "ms"}],
+    "models": [{"lang_code": "fr", "model_name": "fr_core_news_sm"}],
 }
 provider = NlpEngineProvider(nlp_configuration=configuration)
 nlp_engine = provider.create_engine()
@@ -54,6 +55,7 @@ try:
 except TypeError:
     registry.load_predefined_recognizers(nlp_engine=nlp_engine)
     registry.supported_languages = ["fr"]
+
 
 email_recognizer = PatternRecognizer(
     supported_entity="EMAIL_ADDRESS",
@@ -95,12 +97,7 @@ siret_recognizer = PatternRecognizer(
     supported_language="fr",
 )
 
-for recognizer in [
-    email_recognizer,
-    phone_recognizer,
-    iban_recognizer,
-    siret_recognizer,
-]:
+for recognizer in [email_recognizer, phone_recognizer, iban_recognizer, siret_recognizer]:
     registry.add_recognizer(recognizer)
 
 analyzer = AnalyzerEngine(
@@ -121,22 +118,23 @@ ENTITY_MAP = {
 print("Modèle et analyzer prêts.")
 
 
+
 def add_lowercase_person_boost(text, results):
     occupied = [(r.start, r.end) for r in results]
     extra = []
+    
+
     for ent in _NLP(text).ents:
         if ent.label_ in {"PER", "PERSON"}:
             s, e = ent.start_char, ent.end_char
             overlaps = any(not (e <= os_ or s >= oe) for os_, oe in occupied)
             if not overlaps:
-
                 class SimpleResult:
                     def __init__(self, start, end, entity_type, score):
                         self.start = start
                         self.end = end
                         self.entity_type = entity_type
                         self.score = score
-
                 extra.append(SimpleResult(s, e, "PERSON", 0.55))
     return list(results) + extra
 
@@ -151,7 +149,7 @@ def anonymize_text(text, language="fr", boost_lowercase_person=True):
 
     text = mask_company_keywords(text)
 
-    # 2. Détection PII via Presidio
+    # Détection PII via Presidio
     results = analyzer.analyze(text=text, language=language)
 
     if boost_lowercase_person:
@@ -227,6 +225,8 @@ def anonymize_documents(documents, boost_lowercase_person=True):
 
 
 if __name__ == "__main__":
-    result = anonymize_text("COMAR&HAYETT Assurances")
+    sample = "Bonjour, je m'appelle Jean Dupont. Mon email est jean.dupont@email.fr et je travaille chez COMAR&HAYETT Assurances."
+    result = anonymize_text(sample)
+    print("\n--- RÉSULTAT ---")
     print("APRÈS :", result["anonymized_text"])
     print("MAPPING :", result["mapping"])

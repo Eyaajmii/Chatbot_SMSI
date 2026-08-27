@@ -9,17 +9,26 @@ def create_conversation(db:Session,user_id:str,titre:str="Nouvelle Conversation"
     db.commit()
     db.refresh(conv)
     return conv
-def supprimer_si_vide(db: Session, conversation_id: str) -> bool:
-    if conversation_id is None:
-        return False
-    nb_messages = db.query(Message).filter(Message.conversation_id == conversation_id).count()
-    if nb_messages == 0:
-        conv = db.query(Conversation).filter(Conversation.id == conversation_id).first()
-        if conv:
-            db.delete(conv)
-            db.commit()
-            return True
-    return False
+def supprimer_si_vide(db: Session,user_id: str) -> int:
+    conversations_vides = (
+        db.query(Conversation)
+        .outerjoin(
+            Message,
+            Message.conversation_id == Conversation.id
+        )
+        .filter(
+            Conversation.user_id == user_id,
+            Message.id.is_(None)
+        )
+        .all()
+    )
+    nombre_supprime = len(conversations_vides)
+
+    for conversation in conversations_vides:
+        db.delete(conversation)
+
+    db.commit()
+    return nombre_supprime
 def get_conversation(db: Session, conversation_id: str) -> Conversation:
     return db.query(Conversation).filter(Conversation.id == conversation_id).first()
 def update_conversation_titre(db: Session, conversation_id: str, titre: str) -> Conversation:

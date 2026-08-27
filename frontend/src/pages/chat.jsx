@@ -10,7 +10,10 @@ const PALETTE = ["c1", "c2", "c3", "c4", "c5"];
 
 function surlignerExtrait(texte, requete) {
   if (!requete?.trim()) return texte;
-  const mots = requete.trim().split(/\s+/).filter((m) => m.length > 3);
+  const mots = requete
+    .trim()
+    .split(/\s+/)
+    .filter((m) => m.length > 3);
   if (mots.length === 0) return texte;
   const regex = new RegExp(`(${mots.join("|")})`, "gi");
   const parts = texte.split(regex);
@@ -74,12 +77,20 @@ export default function Chat() {
       const res = await postMessage(conversationId, question);
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", contenu: res.data.answer, sources: res.data.sources, requete: question },
+        {
+          role: "chatbot",
+          contenu: res.data.answer,
+          sources: res.data.sources,
+          requete: question,
+        },
       ]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", contenu: "Erreur lors de la génération de la réponse." },
+        {
+          role: "chatbot",
+          contenu: "Erreur lors de la génération de la réponse.",
+        },
       ]);
     } finally {
       setLoading(false);
@@ -93,7 +104,9 @@ export default function Chat() {
           <span className="corner tl" />
           <span className="corner br" />
           <p className="chat-empty-eyebrow">En attente</p>
-          <p className="chat-empty-title">Sélectionnez ou créez une conversation.</p>
+          <p className="chat-empty-title">
+            Sélectionnez ou créez une conversation.
+          </p>
         </div>
       </div>
     );
@@ -109,9 +122,11 @@ export default function Chat() {
       <div className="messages">
         {messages.map((msg, i) => (
           <div key={i} className={`message ${msg.role}`}>
-            {msg.role === "assistant" ? (
+            {msg.role === "chatbot" ? (
               <div className="message-markdown">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.contenu}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {(msg.contenu || "").replace(/<br\s*\/?>/gi, " ")}
+                </ReactMarkdown>
               </div>
             ) : (
               <p>{msg.contenu}</p>
@@ -119,23 +134,32 @@ export default function Chat() {
 
             {msg.sources?.length > 0 && (
               <div className="sources-panel">
-                <p className="sources-title">Extraits utilisés pour cette réponse</p>
+                <p className="sources-title">
+                  Extraits utilisés pour cette réponse
+                </p>
                 <div className="sources-grid">
                   {msg.sources.map((source, idx) => {
                     const couleur = PALETTE[idx % PALETTE.length];
                     return (
-                      <details key={source.nom} className={`source-card src-${couleur}`}>
+                      <details
+                        key={source.nom}
+                        className={`source-card src-${couleur}`}
+                      >
                         <summary>
                           <span className="source-icon">📄</span>
                           <span className="source-name">{source.nom}</span>
-                          <span className="source-count">{source.extraits.length}</span>
+                          <span className="source-count">
+                            {source.extraits.length}
+                          </span>
                         </summary>
                         <div className="source-excerpts">
                           {source.extraits.map((ex, idx2) => (
                             <div key={idx2} className="source-excerpt">
                               <p>{surlignerExtrait(ex.texte, msg.requete)}</p>
                               {ex.page != null && (
-                                <span className="source-excerpt-page">Page {ex.page}</span>
+                                <span className="source-excerpt-page">
+                                  Page {ex.page}
+                                </span>
                               )}
                             </div>
                           ))}
@@ -148,7 +172,9 @@ export default function Chat() {
             )}
           </div>
         ))}
-        {loading && <p className="loading">Recherche dans les documents autorisés…</p>}
+        {loading && (
+          <p className="loading">Recherche dans les documents autorisés…</p>
+        )}
         <div ref={bottomRef} />
       </div>
 
@@ -158,7 +184,9 @@ export default function Chat() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Posez votre question sur le SMSI…"
         />
-        <button type="submit" disabled={loading}>Envoyer</button>
+        <button type="submit" disabled={loading}>
+          Envoyer
+        </button>
       </form>
     </div>
   );

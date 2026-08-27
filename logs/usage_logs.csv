@@ -223,3 +223,81 @@ Les clauses de sécurité pour les fournisseurs de COMAR reposent sur :
 2026-08-26 09:06:14.698448,SE ?,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]
 2026-08-26 09:33:25.481260,c'est qoui la politique de mot de passe,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]
 2026-08-26 09:46:18.334327,c est qoui la politique de mot de passe,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]
+2026-08-26 10:03:39.211573,c'est qoui la politique de gestion de mot de passe,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]
+2026-08-26 10:13:19.993759,Clauses de sécurité pour les fournisseurs,"**Clauses de sécurité applicables aux fournisseurs et prestataires (extraits du corpus SMSI)**  
+
+| Domaine | Clause / Obligation | Détails tirés du document |
+|---------|----------------------|---------------------------|
+| **Confidentialité** | Interdiction de diffusion ou de transfert | « Ce document contient des informations confidentielles qui sont la propriété de la COMAR. Il ne peut être diffusé ou transféré en dehors de votre organisation sans l’autorisation écrite d’une personne habilitée par la COMAR ». |
+| **Gestion des données à caractère personnel** | Obligation de déclaration ou d’autorisation préalable | « Les dispositions de la clause ci‑après sont valables au cas où la Mission vise l'exécution d'une prestation dont l’objet est la collecte et le traitement des données à caractère personnel. … le prestataire s’engage à : • Procéder à toute démarche de déclaration ou le cas échéant d’autorisation, auprès de l’Instance de Protection des données à Caractère Personnel, préalablement au traitement de ». |
+| **Portée de la clause** | Applicabilité conditionnelle | « Lorsqu'elles ne sont pas applicables, les dispositions de la clause qui suit n'ont aucune incidence sur les engagements réciproques des parties en ce qui concerne la protection des informations confidentielles et seront réputées non écrites. ». |
+| **Politique globale** | Cadre de sécurité dans les relations fournisseurs | Le document « Politique de sécurité dans les relations avec les fournisseurs » définit les règles de COMAR Assurances & Hayett pour assurer une utilisation et une gestion efficace et sécurisée des fournisseurs (objet du document). |
+
+**Synthèse**  
+- Tout document ou information fourni par COMAR est strictement confidentiel ; sa diffusion ou son transfert hors de l’organisation nécessite une autorisation écrite d’une personne habilitée.  
+- Si la prestation du fournisseur implique la collecte ou le traitement de données à caractère personnel, le fournisseur doit, **avant tout traitement**, effectuer les démarches de déclaration ou d’obtention d’autorisation auprès de l’Instance de Protection des données à caractère personnel.  
+- Si ces exigences ne s’appliquent pas (ex. prestation ne traitant pas de données personnelles), les clauses relatives aux données personnelles sont considérées comme non écrites et n’influencent pas les autres engagements de confidentialité.  
+- L’ensemble de ces exigences s’inscrit dans la « Politique de sécurité dans les relations avec les fournisseurs » de COMAR Assurances & Hayett, qui encadre la gestion sécurisée des fournisseurs.  ","['Comar & Hayett - Clauses de sécurité pour les fournisseurs v2.0.pdf', 'Comar & Hayett - Politique de sécurité fournisseurs v2.0.pdf']"
+2026-08-26 10:16:27.066241,c est qoui clauses de sécurité,"Les « clauses de sécurité » désignent les dispositions contractuelles qui encadrent la protection des informations lorsqu’un prestataire intervient pour la COMAR.  
+
+Dans le document fourni, elles sont présentées comme suit :
+
+* Elles s’appliquent aux fournisseurs et prestataires qui exécutent une prestation impliquant la **collecte et le traitement de données à caractère personnel**.  
+* Elles précisent que, lorsque la mission ne porte pas sur des données personnelles, les dispositions relatives à la protection des informations confidentielles restent en vigueur, mais les exigences spécifiques aux données personnelles sont alors **non écrites**.  
+* Le prestataire s’engage notamment à :  
+  * **Procéder à toute démarche de déclaration ou, le cas échéant, d’autorisation auprès de l’Instance de Protection des données à Caractère Personnel**, avant de réaliser le traitement.  
+
+En résumé, les clauses de sécurité définissent les obligations du prestataire en matière de confidentialité, de conformité au cadre de protection des données personnelles et de démarches administratives requises avant tout traitement informatique.","['Comar & Hayett - Clauses de sécurité pour les fournisseurs v2.0.pdf', 'Comar & Hayett- Politique d’Audit du Système d’Information v2.0.pdf']"
+2026-08-26 10:20:49.357199,Politique gestion de mot de passe,"**Politique de gestion des mots de passe (extraits du corpus SMSI)**  
+
+- **Objectif** : assurer une utilisation et une gestion efficace et sécurisée des mots de passe.  
+- **Sensibilisation** :  
+  - *Utilisateurs* : importance d’utiliser des mots de passe **forts**.  
+  - *Administrateurs* : mise en place d’un **contrôle systématique de la qualité** des mots de passe.  
+  - *Concepteurs d’application* et *administrateurs* : nécessité d’une **politique complète et cohérente** concernant l’utilisation et la gestion des mots de passe.  
+
+Ces points constituent les principales exigences de la politique de gestion des mots de passe telle que décrite dans les documents du SMSI.","['Comar & Hayett - Politique de classification et de marquage des données v2.0.pdf', 'Comar & Hayett - Politique de gestion des mots de passe v2.1.pdf', 'Comar - Politique de gestion des actifs v2.0.pdf']"
+2026-08-26 12:19:22.429198,bonjour,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]
+2026-08-27 09:27:12.765954,Bonjour,"Bonjour, Je suis l'assistant documentaire SMSI. Je peux vous aider à trouver des informations dans les documents relatifs à la sécurité des systèmes d'information.",[]
+2026-08-27 09:29:20.493025,politique de mot de passe,"**Politique de mot de passe (extraits du corpus SMSI)**  
+
+- **Longueur et complexité** : les mots de passe doivent respecter les exigences définies en 3.1 (choix de mots de passe en termes de longueur et de complexité).  
+
+- **Première connexion** : les utilisateurs sont obligés de changer leur mot de passe à la première connexion.  
+
+- **Renouvellement périodique** :  
+  - Changement obligatoire au moins tous les **120 jours** pour les utilisateurs standards et les comptes à privilèges nominatifs.  
+  - Changement **immédiat** en cas de soupçon, de compromission, de tentative d’attaque ou d’incident de sécurité.  
+
+- **Historique et réutilisation** : un enregistrement des anciens mots de passe doit être tenu et la réutilisation des **3 derniers mots de passe** est interdite, sous réserve que les applications puissent suivre cette exigence.  
+
+- **Affichage** : les mots de passe ne doivent **pas être affichés à l’écran** lors de leur saisie.  
+
+- **Stockage** : les mots de passe ne doivent **jamais être conservés en clair**. Ils doivent être **stockés sous forme hachée non réversible avec sel**.  
+
+- **Transmission** : les échanges de mots de passe (authentification, réinitialisation, etc.) doivent être protégés par un **canal chiffré**.  
+
+- **Interdiction de récupération en clair** : aucun mot de passe ne doit être stocké, transmis ou récupérable en clair, y compris par les administrateurs.  
+
+- **Mécanismes cryptographiques** : des mécanismes cryptographiques robustes et adaptés aux mots de passe sont obligatoires pour prévenir toute compromission.  
+
+- **Intégration applicative** : toute nouvelle application doit intégrer un système de gestion des mots de passe conforme aux exigences de la section 4.1 et de la section 5 (règles spécifiques applicables).  
+
+- **Sensibilisation** :  
+  - Les utilisateurs sont sensibilisés aux bonnes pratiques de gestion des mots de passe et aux risques associés (chartes internes, communications régulières, sessions dédiées).  
+  - Les administrateurs sont informés de l’importance d’un contrôle systématique de la qualité des mots de passe.  
+  - Les concepteurs d’application et les administrateurs sont rappelés de l’importance d’une politique complète et cohérente concernant l’utilisation et la gestion des mots de passe.  
+
+Ces points constituent l’ensemble des exigences de la **politique de mot de passe** telle que décrite dans les documents du SMSI de COMAR Assurances & Hayett.",['Comar & Hayett - Politique de gestion des mots de passe v2.1.pdf']
+2026-08-27 09:31:31.968264,c est qoui la capitale de la france,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]
+2026-08-27 09:41:31.731227,Bonjour,"Bonjour, Je suis l'assistant documentaire SMSI. Je peux vous aider à trouver des informations dans les documents relatifs à la sécurité des systèmes d'information.",[]
+2026-08-27 09:41:50.835568,politique de securite,"**Politique de sécurité dans les relations avec les fournisseurs**
+
+**Introduction**  
+**2.1. Contexte et objectifs**  
+Dans le cadre de ses activités, COMAR Assurances & Hayett est amenée à stocker et à manipuler des informations sensibles dont la perte de disponibilité, d’intégrité ou de confidentialité pourrait avoir de graves répercussions sur l’organisation et sur ses clients. La protection de ces informations contre les menaces auxquelles elles sont exposées est, de fait, une nécessité.  
+
+Dans ce cadre, COMAR Assurances & Hayett a entamé une démarche de conformité ISO 27001 avec la mise en place d’un Système de Management de la Sécurité de l’Information (SMSI) muni d’un jeu de politiques, de procédures, de chartes et de manuels en sécurité de l’information.  
+
+Le présent document constitue la **politique de sécurité dans les relations avec les fournisseurs** qui a pour objectifs de :  
+- Prévenir les fuites de données sensibles.","['Comar & Hayett- Politique de développement sécurisé v2.0.pdf', 'Comar & Hayett- Politique d’Audit du Système d’Information v2.0.pdf', 'Comar & Hayett - Politique de sécurité fournisseurs v2.0.pdf']"

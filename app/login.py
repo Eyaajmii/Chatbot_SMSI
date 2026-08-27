@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
+from requests import Session
 from database.database import get_session
+from src import db_service
 from models.user import User
 from src import auth
 from app.deps import get_current_user, get_db
@@ -26,8 +28,23 @@ def me(user: User = Depends(get_current_user)):
         "role": user.role,
     }
 @router.post("/logout")
-def logout(user: User = Depends(get_current_user), db=Depends(get_db)):
-    #révoquer ou supprimer le token en base de données si nécessaire
-    # auth.revoke_token(db, user.id) 
-    return {"message": "Déconnexion réussie"}
-  
+def logout(
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user)
+):
+
+    nombre_supprime = db_service.supprimer_si_vide(
+        db=db,
+        user_id=user.id
+    )
+
+    print(
+        f"[LOGOUT] {nombre_supprime} conversation(s) vide(s) "
+        f"supprimée(s) pour l'utilisateur {user.id}"
+    )
+
+    # Ici tu continues ta logique actuelle de logout
+    return {
+        "message": "Déconnexion réussie",
+        "conversations_vides_supprimees": nombre_supprime
+    }

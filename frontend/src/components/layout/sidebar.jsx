@@ -55,13 +55,10 @@ export default function Sidebar() {
 
   async function handleDeconnexion() {
     try {
-      if (conversationId) {
-        await deleteConversationIfEmpty(conversationId);
-      }
-    } catch (err) {
-      console.error("Erreur nettoyage conversation :", err);
-    } finally {
       await logout();
+    } catch (err) {
+      console.error("Erreur déconnexion :", err);
+    } finally {
       window.location.href = "/login";
     }
   }
