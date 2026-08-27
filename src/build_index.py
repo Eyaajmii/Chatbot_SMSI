@@ -8,7 +8,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
-#from anonymizer import anonymize_documents
+from anonymizer import anonymize_documents
 from config import CORPUS_DIR, VECTOR_STORE_DIR, EMBEDDING_MODEL
 
 
@@ -54,10 +54,10 @@ def build_vector_store():
     print(f"{len(documents)} pages chargées ({time.time() - t0:.1f}s)")
 
     t1 = time.time()
-    #documents = anonymize_documents(documents)
+    documents = anonymize_documents(documents)
     print(f"Anonymisation terminée ({time.time() - t1:.1f}s)") 
 
-    #save_anonymized_corpus(documents)
+    save_anonymized_corpus(documents)
 
     t2 = time.time()
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
