@@ -19,3 +19,4 @@ presidio-anonymizer
 spacy
 fastapi 
 uvicorn
+fr_core_news_sm
