@@ -14,9 +14,8 @@ class User(Base):
     service=Column(String(100))
     
     conversations=relationship('Conversation', back_populates='user',cascade="all,delete-orphan")
-   
-def __repr__(self) -> str:
-    return f"<User {self.nom_utilisateur} ({self.role})>"
+    def __repr__(self) -> str:
+        return f"<User {self.nom_utilisateur} ({self.role})>"
 
     
     

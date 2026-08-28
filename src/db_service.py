@@ -60,7 +60,21 @@ def add_document(db:Session,nom_fichier:str,chemin_fichier:str=None)->Document:
 
 def get_documents(db: Session):
     return (db.query(Document).order_by(Document.date_ajout.desc()).all())
+def delete_documents_record(db:Session,document_id:str)->Document |None:
+    doc = db.query(Document).filter(Document.id == document_id).first()
+    if doc is None:
+        return None
 
+    doc_info = Document(
+        id=doc.id,
+        nom_fichier=doc.nom_fichier,
+        chemin_fichier=doc.chemin_fichier,
+        vector_ids=doc.vector_ids,
+    )
+ 
+    db.delete(doc)
+    db.commit()
+    return doc_info
 def log_evenement(db:Session,question:str,reponse:str,theme_associe:str,est_reponse_sourcee: bool = False,sans_reponse_fiable: bool = False,user_id: str = None)->LogEvenement:
     lg=LogEvenement(question=question,reponse=reponse,theme_associe=theme_associe,est_reponse_sourcee = est_reponse_sourcee,sans_reponse_fiable = sans_reponse_fiable,user_id= user_id)
     db.add(lg)

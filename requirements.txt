@@ -20,3 +20,5 @@ spacy
 fastapi 
 uvicorn
 fr_core_news_sm
+ldap3
+reportlab

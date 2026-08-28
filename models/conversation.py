@@ -12,5 +12,6 @@ class Conversation(Base):
     user_id=Column(String(100),ForeignKey('utilisateurs.id'),nullable=False)
     user=relationship("User",back_populates='conversations')
     messages=relationship("Message",back_populates="conversation",cascade="all,delete-orphan")
-def __repr__(self) -> str:
-    return f"<Conversation {self.titre} ({self.user_id})>"
+    
+    def __repr__(self) -> str:
+        return f"<Conversation {self.titre} ({self.user_id})>"

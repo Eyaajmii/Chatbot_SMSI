@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from fastapi.responses import FileResponse
 from app.deps import get_db, require_admin
 from src.doc_loader import liste_docs, load_document, ajouter_document
-
+from src import document_service
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 @router.get("")
@@ -34,3 +34,8 @@ def upload_document(file: UploadFile = File(...), db=Depends(get_db), user=Depen
         return {"id": document.id, "nom_fichier": document.nom_fichier}
     finally:
         os.remove(chemin_temporaire)
+
+@router.delete("/{document_id}")
+def delete_document(document_id: str,db=Depends(get_db),):
+        resultat = document_service.delete_document(db, document_id)
+        return {"message": f"Document '{resultat['nom_fichier']}' supprimé avec succès",**resultat,}

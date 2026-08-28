@@ -318,16 +318,29 @@
 }
 
 .doc-actions {
+  display: flex;
+  gap: 8px;
   margin-top: 17px;
-
   padding-top: 13px;
-
   border-top: 1px solid #edf1f5;
 }
 
-.btn-preview {
-  width: 100%;
+.btn-preview,
+.btn-delete {
+  flex: 1;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
 
+.btn-preview {
   height: 35px;
 
   display: flex;
@@ -360,7 +373,17 @@
 
   color: #003b7a;
 }
+.btn-delete {
+  border: 1px solid #f0c9c9;
+  background: #fff8f8;
+  color: #c43d3d;
+}
 
+.btn-delete:hover {
+  background: #fff0f0;
+  border-color: #df9f9f;
+  color: #a82626;
+}
 .docs-state {
   min-height: 350px;
 

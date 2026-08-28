@@ -2,13 +2,14 @@ import os
 import shutil
 import PyPDF2
 from docx import Document
-from requests import Session
+from sqlalchemy.orm import Session
 
 from src.config import CORPUS_DIR
 from src import db_service
 from src.update_index import update_faiss
-
-
+from src.pdf_converter import convertir_texte_en_pdf
+from src import document_service
+from src.anonymizer import anonymize_text
 def load_document(file_path):
     extension = os.path.splitext(file_path)[1].lower()
     if extension == ".pdf":
@@ -76,17 +77,39 @@ def split_text(text):
     return chunks
 
 #Ajouter docs dans la base
-def ajouter_document(db:Session,uploaded_file_path:str,nom_fichier:str)->Document:
+def ajouter_document(db: Session, uploaded_file_path: str, nom_fichier: str) -> Document:
     os.makedirs(CORPUS_DIR, exist_ok=True)
-    destination = os.path.join(CORPUS_DIR, nom_fichier)
-    shutil.copy(uploaded_file_path, destination)
  
-    texte = load_document(destination)
-    chunks = split_text(texte)
-    update_faiss(chunks, source=nom_fichier)
+    extension = os.path.splitext(nom_fichier)[1].lower()
  
-    return db_service.add_document(db, nom_fichier=nom_fichier, chemin_fichier=destination)
-#liste docs
+    texte_add= load_document(uploaded_file_path)
+    
+    # Anonymisation avant l'indexation
+    resultat_anonymisation = anonymize_text(texte_add)
+    texte_anonymise = resultat_anonymisation["anonymized_text"]
+ 
+    if extension in (".docx", ".txt"):
+        nom_final = os.path.splitext(nom_fichier)[0] + ".pdf"
+        destination = os.path.join(CORPUS_DIR, nom_final)
+        convertir_texte_en_pdf(texte_add, destination)
+    elif extension == ".pdf":
+        nom_final = nom_fichier
+        destination = os.path.join(CORPUS_DIR, nom_final)
+        shutil.copy(uploaded_file_path, destination)
+    else:
+        raise Exception("Format non supporté (formats acceptés : .pdf, .docx, .txt)")
+ 
+    chunks = split_text(texte_anonymise)
+    vector_ids = update_faiss(chunks, source=nom_final)
+ 
+    return db_service.add_document(
+        db,
+        nom_fichier=nom_final,
+        chemin_fichier=destination,
+        vector_ids=vector_ids,
+    )
+ 
+ 
 def liste_docs(db: Session, statut: str = None):
     if os.path.isdir(CORPUS_DIR):
         noms_en_base = {d.nom_fichier for d in db_service.get_documents(db)}
@@ -96,3 +119,6 @@ def liste_docs(db: Session, statut: str = None):
                 db_service.add_document(db, nom_fichier=nom_fichier, chemin_fichier=chemin)
  
     return db_service.get_documents(db)
+ 
+def supprimer_document(db: Session, document_id: str) -> dict:
+    return document_service.delete_document(db, document_id)

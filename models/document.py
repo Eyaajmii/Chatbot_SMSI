@@ -11,5 +11,7 @@ class Document(Base):
     nom_fichier=Column(String,nullable=False)
     chemin_fichier=Column(String)
     date_ajout=Column(DateTime,server_default=func.now(),nullable=True)
-def __repr__(self) -> str:
-    return f"<Document {self.nom_fichier} >"
+    vector_ids=Column(JSON,default=list)
+    
+    def __repr__(self) -> str:
+        return f"<Document {self.nom_fichier} >"

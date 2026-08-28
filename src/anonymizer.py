@@ -218,7 +218,6 @@ def anonymize_documents(documents, boost_lowercase_person=True):
             doc.page_content, boost_lowercase_person=boost_lowercase_person
         )
         doc.page_content = result["anonymized_text"]
-        doc.metadata["anonymization_mapping"] = result["mapping"]
         if i % 20 == 0 or i == len(documents):
             print(f"  {i}/{len(documents)} documents anonymisés...")
     return documents
@@ -229,4 +228,3 @@ if __name__ == "__main__":
     result = anonymize_text(sample)
     print("\n--- RÉSULTAT ---")
     print("APRÈS :", result["anonymized_text"])
-    print("MAPPING :", result["mapping"])

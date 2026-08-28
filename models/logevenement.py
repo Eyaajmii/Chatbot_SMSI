@@ -17,5 +17,5 @@ class LogEvenement(Base):
     sans_reponse_fiable = Column(Boolean,default=False) 
     
     user_id = Column(String(36), ForeignKey("utilisateurs.id"), nullable=True)
-def __repr__(self) -> str:
-    return f"<LogEvenement {self.question} ({self.timestamp})>"
+    def __repr__(self) -> str:
+        return f"<LogEvenement {self.question} ({self.timestamp})>"
