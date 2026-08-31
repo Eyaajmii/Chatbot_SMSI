@@ -12,7 +12,7 @@ export default function AllDocs() {
   const [docOuvertId, setDocOuvertId] = useState(null);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const [filtreGroupe, setFiltreGroupe] = useState("TOUS");
   useEffect(() => {
     chargerDocuments();
   }, []);
@@ -104,7 +104,33 @@ export default function AllDocs() {
 
     return "DOC";
   }
+  function getGroupe(nomFichier) {
+    if (!nomFichier) return "COMAR";
 
+    const nom = nomFichier.toLowerCase();
+
+    if (nom.includes("hayett")) {
+      return "HAYETT";
+    }
+    return "COMAR";
+  }
+
+  const documentsAvecGroupe = documents.map((doc) => ({
+    ...doc,
+    groupe: getGroupe(doc.nom_fichier),
+  }));
+
+  const nbComar = documentsAvecGroupe.filter(
+    (d) => d.groupe === "COMAR"
+  ).length;
+  const nbHayett = documentsAvecGroupe.filter(
+    (d) => d.groupe === "HAYETT"
+  ).length;
+
+  const documentsFiltres =
+    filtreGroupe === "TOUS"
+      ? documentsAvecGroupe
+      : documentsAvecGroupe.filter((d) => d.groupe === filtreGroupe);
   const docOuvert = documents.find((d) => d.id === docOuvertId);
 
   return (
@@ -198,13 +224,37 @@ export default function AllDocs() {
                 <span className="toolbar-title">Corpus documentaire</span>
 
                 <span className="toolbar-count">
-                  {documents.length} fichier(s)
+                  {documentsFiltres.length} fichier(s)
                 </span>
+              </div>
+
+              {/* Filtres par groupe */}
+              <div className="groupe-filtres">
+                <button
+                  className={`btn-filtre ${filtreGroupe === "TOUS" ? "actif" : ""}`}
+                  onClick={() => setFiltreGroupe("TOUS")}
+                >
+                  Tous ({documents.length})
+                </button>
+
+                <button
+                  className={`btn-filtre groupe-comar ${filtreGroupe === "COMAR" ? "actif" : ""}`}
+                  onClick={() => setFiltreGroupe("COMAR")}
+                >
+                  COMAR ({nbComar})
+                </button>
+
+                <button
+                  className={`btn-filtre groupe-hayett ${filtreGroupe === "HAYETT" ? "actif" : ""}`}
+                  onClick={() => setFiltreGroupe("HAYETT")}
+                >
+                  Hayett ({nbHayett})
+                </button>
               </div>
             </div>
 
             <div className="docs-grid">
-              {documents.map((doc) => {
+              {documentsFiltres.map((doc) => {
                 const extension = getExtension(doc.nom_fichier);
 
                 return (
@@ -218,7 +268,11 @@ export default function AllDocs() {
                         <span>{getIcon(doc.nom_fichier)}</span>
                       </div>
 
-                      <span className="doc-extension">{extension}</span>
+                      <span
+                        className={`badge-groupe badge-${doc.groupe.toLowerCase()}`}
+                      >
+                        {doc.groupe}
+                      </span>
                     </div>
 
                     {/* Informations */}
