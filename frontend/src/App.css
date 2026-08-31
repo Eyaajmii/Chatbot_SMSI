@@ -41,5 +41,6 @@ a { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 main {
   margin-left: var(--sidebar-open);
-  transition: margin-left 0.25s ease; /* Pour suivre l'animation de fermeture */
+  transition: margin-left 0.25s ease;
 }
+body.sidebar-is-collapsed main{margin-left:var(--sidebar-closed)}

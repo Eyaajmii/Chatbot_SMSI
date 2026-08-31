@@ -30,6 +30,13 @@ export default function Sidebar() {
   useEffect(() => {
     chargerConversations();
   }, []);
+  useEffect(() => {
+    if (isCollapsed){
+      document.body.classList.add("sidebar-is-collapsed");
+    }else{
+      document.body.classList.remove("sidebar-is-collapsed");
+    }
+  }, [(isCollapsed)]);
 
   async function chargerConversations() {
     try {
