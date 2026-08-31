@@ -51,8 +51,8 @@ def get_user_conversation(db:Session,user_id:str):
         db.query(Conversation).filter(Conversation.user_id==user_id).order_by(Conversation.date_creation.desc()).all()
     )
 
-def add_document(db:Session,nom_fichier:str,chemin_fichier:str=None)->Document:
-    doc=Document(nom_fichier=nom_fichier,chemin_fichier=chemin_fichier)
+def add_document(db:Session,nom_fichier:str,chemin_fichier:str=None,vector_ids: list = None,)->Document:
+    doc=Document(nom_fichier=nom_fichier,chemin_fichier=chemin_fichier,vector_ids=vector_ids)
     db.add(doc)
     db.commit()
     db.refresh(doc)
