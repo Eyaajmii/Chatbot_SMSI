@@ -301,3 +301,32 @@ Dans ce cadre, COMAR Assurances & Hayett a entamé une démarche de conformité 
 
 Le présent document constitue la **politique de sécurité dans les relations avec les fournisseurs** qui a pour objectifs de :  
 - Prévenir les fuites de données sensibles.","['Comar & Hayett- Politique de développement sécurisé v2.0.pdf', 'Comar & Hayett- Politique d’Audit du Système d’Information v2.0.pdf', 'Comar & Hayett - Politique de sécurité fournisseurs v2.0.pdf']"
+2026-08-28 12:55:29.945555,bonjour,"Bonjour, Je suis l'assistant documentaire SMSI. Je peux vous aider à trouver des informations dans les documents relatifs à la sécurité des systèmes d'information.",[]
+2026-08-31 08:12:29.585944,Bonjour,"Bonjour, Je suis l'assistant documentaire SMSI. Je peux vous aider à trouver des informations dans les documents relatifs à la sécurité des systèmes d'information.",[]
+2026-08-31 08:12:48.365583,politique de mot de passe,"**Politique de mot de passe (extraits du corpus SMSI)**  
+
+- **Choix du mot de passe**  
+  - Longueur et complexité définies en section 3.1 du document.  
+
+- **Mise en œuvre pour les utilisateurs**  
+  - Imposer le changement du mot de passe à la première connexion.  
+  - Changer régulièrement le mot de passe : au moins tous les 120 jours pour les utilisateurs standards et pour les comptes à privilèges nominatifs.  
+  - Changer immédiatement en cas de soupçon, de compromission, de tentative d’attaque ou d’incident sécurité.  
+
+- **Gestion des anciens mots de passe**  
+  - Tenir à jour un enregistrement des anciens mots de passe.  
+  - Empêcher la réutilisation des **3 derniers** mots de passe, après vérification de la capacité des applications à suivre cette exigence.  
+
+- **Affichage et saisie**  
+  - Ne pas afficher les mots de passe à l’écran lors de leur saisie.  
+
+- **Stockage et transmission**  
+  - Les mots de passe ne doivent **pas** être conservés en clair.  
+  - Ils doivent être stockés sous forme **hachée non réversible (avec sel)**.  
+  - Lorsqu’ils sont transmis, les mêmes exigences de protection s’appliquent (extrait incomplet dans le texte fourni).  
+
+- **Responsables**  
+  - Le document est la propriété de **[ENTREPRISE]** et **[PERSON_002]**, sous la responsabilité de **[ORGANIZATION_003]**.  
+
+Ces points constituent les exigences principales de la politique de mot de passe telle que décrite dans les extraits du corpus SMSI.",['Comar & Hayett - Politique de gestion des mots de passe v2.1.pdf']
+2026-08-31 08:13:05.984366,comar ?,Je ne trouve pas d'information sur ce sujet dans les documents du corpus SMSI. Cette question sort du périmètre des documents de référence disponibles.,[]

@@ -4,6 +4,8 @@ langchain-openai
 langchain-text-splitters
 pypdf
 python-docx
+langchain-huggingface 
+docx2txt
 pandas
 faiss-cpu
 sentence-transformers
@@ -22,3 +24,6 @@ uvicorn
 fr_core_news_sm
 ldap3
 reportlab
+alembic
+psycopg
+"psycopg[binary]"
