@@ -156,12 +156,57 @@
   font-size: 11px;
 }
 
-.docs-grid {
-  display: grid;
+.docs-toolbar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+.docs-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 320px;
+  min-width: 200px;
+  padding: 0 12px;
+  height: 36px;
+  border: 1px solid #d8e1e9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #94a3b8;
+  transition: border-color 0.18s ease;
+}
 
-  gap: 16px;
+.docs-search:focus-within {
+  border-color: #0066a1;
+  color: #0066a1;
+}
+
+.docs-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: #263b53;
+}
+
+.docs-search input::placeholder {
+  color: #a0aec0;
+}
+
+.search-clear {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.search-clear:hover {
+  color: #475569;
 }
 
 .doc-card {

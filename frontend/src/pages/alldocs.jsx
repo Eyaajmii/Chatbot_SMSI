@@ -13,6 +13,7 @@ export default function AllDocs() {
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(true);
   const [filtreGroupe, setFiltreGroupe] = useState("TOUS");
+  const [recherche, setRecherche] = useState("");
   useEffect(() => {
     chargerDocuments();
   }, []);
@@ -127,10 +128,16 @@ export default function AllDocs() {
     (d) => d.groupe === "HAYETT"
   ).length;
 
-  const documentsFiltres =
-    filtreGroupe === "TOUS"
-      ? documentsAvecGroupe
-      : documentsAvecGroupe.filter((d) => d.groupe === filtreGroupe);
+  const documentsFiltres = documentsAvecGroupe.filter((doc) => {
+    const correspondGroupe =
+      filtreGroupe === "TOUS" || doc.groupe === filtreGroupe;
+
+    const correspondRecherche =
+      recherche.trim() === "" ||
+      doc.nom_fichier.toLowerCase().includes(recherche.trim().toLowerCase());
+
+    return correspondGroupe && correspondRecherche;
+  });
   const docOuvert = documents.find((d) => d.id === docOuvertId);
 
   return (
@@ -228,176 +235,236 @@ export default function AllDocs() {
                 </span>
               </div>
 
+              {/* Barre de recherche */}
+              <div className="docs-search">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <path
+                    d="M20 20l-3.5-3.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+
+                <input
+                  type="text"
+                  placeholder="Rechercher un document..."
+                  value={recherche}
+                  onChange={(e) => setRecherche(e.target.value)}
+                />
+
+                {recherche && (
+                  <button
+                    className="search-clear"
+                    onClick={() => setRecherche("")}
+                    title="Effacer"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+
               {/* Filtres par groupe */}
               <div className="groupe-filtres">
                 <button
-                  className={`btn-filtre ${filtreGroupe === "TOUS" ? "actif" : ""}`}
+                  className={`btn-filtre ${
+                    filtreGroupe === "TOUS" ? "actif" : ""
+                  }`}
                   onClick={() => setFiltreGroupe("TOUS")}
                 >
                   Tous ({documents.length})
                 </button>
 
                 <button
-                  className={`btn-filtre groupe-comar ${filtreGroupe === "COMAR" ? "actif" : ""}`}
+                  className={`btn-filtre groupe-comar ${
+                    filtreGroupe === "COMAR" ? "actif" : ""
+                  }`}
                   onClick={() => setFiltreGroupe("COMAR")}
                 >
                   COMAR ({nbComar})
                 </button>
 
                 <button
-                  className={`btn-filtre groupe-hayett ${filtreGroupe === "HAYETT" ? "actif" : ""}`}
+                  className={`btn-filtre groupe-hayett ${
+                    filtreGroupe === "HAYETT" ? "actif" : ""
+                  }`}
                   onClick={() => setFiltreGroupe("HAYETT")}
                 >
                   Hayett ({nbHayett})
                 </button>
               </div>
             </div>
+            {documentsFiltres.length === 0 ? (
+              <div className="docs-state empty">
+                <div className="empty-icon">
+                  <svg viewBox="0 0 24 24" width="30" height="30" fill="none">
+                    <circle
+                      cx="11"
+                      cy="11"
+                      r="7"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                    <path
+                      d="M20 20l-3.5-3.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+                <h2>Aucun résultat</h2>
+                <p>Aucun document ne correspond à votre recherche.</p>
+              </div>
+            ) : (
+              <div className="docs-grid">
+                {documentsFiltres.map((doc) => {
+                  const extension = getExtension(doc.nom_fichier);
 
-            <div className="docs-grid">
-              {documentsFiltres.map((doc) => {
-                const extension = getExtension(doc.nom_fichier);
+                  return (
+                    <article key={doc.id} className="doc-card">
+                      {/* Icône document */}
 
-                return (
-                  <article key={doc.id} className="doc-card">
-                    {/* Icône document */}
+                      <div className="doc-card-top">
+                        <div
+                          className={`file-icon file-${extension.toLowerCase()}`}
+                        >
+                          <span>{getIcon(doc.nom_fichier)}</span>
+                        </div>
 
-                    <div className="doc-card-top">
-                      <div
-                        className={`file-icon file-${extension.toLowerCase()}`}
-                      >
-                        <span>{getIcon(doc.nom_fichier)}</span>
+                        <span
+                          className={`badge-groupe badge-${doc.groupe.toLowerCase()}`}
+                        >
+                          {doc.groupe}
+                        </span>
                       </div>
 
-                      <span
-                        className={`badge-groupe badge-${doc.groupe.toLowerCase()}`}
-                      >
-                        {doc.groupe}
-                      </span>
-                    </div>
+                      {/* Informations */}
 
-                    {/* Informations */}
+                      <div className="doc-info">
+                        <h2 title={doc.nom_fichier}>{doc.nom_fichier}</h2>
 
-                    <div className="doc-info">
-                      <h2 title={doc.nom_fichier}>{doc.nom_fichier}</h2>
+                        <div className="doc-meta">
+                          <span>
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="14"
+                              height="14"
+                              fill="none"
+                            >
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="9"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                              />
 
-                      <div className="doc-meta">
-                        <span>
+                              <path
+                                d="M12 7v5l3 2"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+
+                            {doc.date_ajout
+                              ? new Date(doc.date_ajout).toLocaleDateString(
+                                  "fr-FR"
+                                )
+                              : "Date inconnue"}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="doc-actions">
+                        <button
+                          className="btn-preview"
+                          onClick={() => ouvrirDocument(doc.id)}
+                        >
                           <svg
                             viewBox="0 0 24 24"
-                            width="14"
-                            height="14"
+                            width="16"
+                            height="16"
                             fill="none"
                           >
+                            <path
+                              d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinejoin="round"
+                            />
+
                             <circle
                               cx="12"
                               cy="12"
-                              r="9"
+                              r="2.5"
                               stroke="currentColor"
-                              strokeWidth="1.6"
+                              strokeWidth="1.7"
+                            />
+                          </svg>
+                          Aperçu
+                        </button>
+
+                        <button
+                          className="btn-delete"
+                          onClick={() =>
+                            supprimerDocument(doc.id, doc.nom_fichier)
+                          }
+                          title="Supprimer le document"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="16"
+                            height="16"
+                            fill="none"
+                          >
+                            <path
+                              d="M3 6h18"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
                             />
 
                             <path
-                              d="M12 7v5l3 2"
+                              d="M8 6V4h8v2"
                               stroke="currentColor"
-                              strokeWidth="1.6"
+                              strokeWidth="1.8"
+                              strokeLinejoin="round"
+                            />
+
+                            <path
+                              d="M6 6l1 14h10l1-14"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinejoin="round"
+                            />
+
+                            <path
+                              d="M10 10v6M14 10v6"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
                               strokeLinecap="round"
                             />
                           </svg>
-
-                          {doc.date_ajout
-                            ? new Date(doc.date_ajout).toLocaleDateString(
-                                "fr-FR"
-                              )
-                            : "Date inconnue"}
-                        </span>
+                          Supprimer
+                        </button>
                       </div>
-                    </div>
-
-                    <div className="doc-actions">
-                      <button
-                        className="btn-preview"
-                        onClick={() => ouvrirDocument(doc.id)}
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="16"
-                          height="16"
-                          fill="none"
-                        >
-                          <path
-                            d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"
-                            stroke="currentColor"
-                            strokeWidth="1.7"
-                            strokeLinejoin="round"
-                          />
-
-                          <circle
-                            cx="12"
-                            cy="12"
-                            r="2.5"
-                            stroke="currentColor"
-                            strokeWidth="1.7"
-                          />
-                        </svg>
-                        Aperçu
-                      </button>
-
-                      <button
-                        className="btn-delete"
-                        onClick={() =>
-                          supprimerDocument(doc.id, doc.nom_fichier)
-                        }
-                        title="Supprimer le document"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="16"
-                          height="16"
-                          fill="none"
-                        >
-                          <path
-                            d="M3 6h18"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                          />
-
-                          <path
-                            d="M8 6V4h8v2"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinejoin="round"
-                          />
-
-                          <path
-                            d="M6 6l1 14h10l1-14"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinejoin="round"
-                          />
-
-                          <path
-                            d="M10 10v6M14 10v6"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                        Supprimer
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </>
         )}
       </main>
-
-      {/* =================================================
-          MODAL APERÇU
-          ================================================= */}
-
       {docOuvert && preview && (
         <div className="preview-overlay" onClick={fermerApercu}>
           <div className="preview-modal" onClick={(e) => e.stopPropagation()}>
