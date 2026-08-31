@@ -75,6 +75,8 @@ def delete_documents_record(db:Session,document_id:str)->Document |None:
     db.delete(doc)
     db.commit()
     return doc_info
+def get_document(db: Session, document_id: str) -> Document | None:
+    return db.query(Document).filter(Document.id == document_id).first()
 def log_evenement(db:Session,question:str,reponse:str,theme_associe:str,est_reponse_sourcee: bool = False,sans_reponse_fiable: bool = False,user_id: str = None)->LogEvenement:
     lg=LogEvenement(question=question,reponse=reponse,theme_associe=theme_associe,est_reponse_sourcee = est_reponse_sourcee,sans_reponse_fiable = sans_reponse_fiable,user_id= user_id)
     db.add(lg)

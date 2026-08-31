@@ -15,7 +15,7 @@ class DocumentNotFoundError(Exception):
 
 def delete_document(db: Session, document_id: str) -> dict:
     #Supprime un document partout où il existe : FAISS, PostgreSQL, disque
-    doc = db_service.get_documents(db, document_id)
+    doc = db_service.get_document(db, document_id)
     if doc is None:
         raise DocumentNotFoundError(f"Document {document_id} introuvable")
 
