@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "producer": "SAMBox 3.0.6",
+    "creator": "PDFsam Basic v5.2.0",
+    "creationdate": "",
+    "moddate": "2026-08-24T10:19:23+01:00",
+    "source": "C:\\Chatbot_SMSI\\corpus\\Note de service COMAR N°32-2026 Politique développement sécurisé.pdf",
+    "total_pages": 14,
+    "page": 6,
+    "page_label": "7"
+  },
+  "content": "Politique de développement sécurisé   \n                \n \n4.3. Validation des Entrées et Sorties \n• Vérifier et valider toutes les données entrantes pour prévenir les attaques par injection (SQL, \nXSS, etc.). \n• [PERSON_001] les données avant qu’elles ne soient utilisées ou affichées \n4.4. Environnement Sécurisé \n• [PERSON_002] l’accès aux environnements de développement et de test aux utilisateurs autorisés. \n• Séparer les environnements de développement, de test et de production. \n• [PERSON_003] les mises à jour et correctifs de sécurité sur les systèmes d’hébergement \n4.5. Tests de [ORGANIZATION_001]• [PERSON_004] des revues de code régulières avec une attention particulière aux aspects de sécurité. \n• [PERSON_005] des tests de sécurité automatisés (Static Application Security Testing - SAST et \nDynamic Application Security Testing - DAST). \n• [PERSON_006] des tests d’intrusion (pentests) pour identifier les vulnérabilités avant la mise en \nproduction. \n4.6. [PERSON_007] et Surveillance \n• Mettre en œuvre des mécanismes de journalisation pour tracer les activités critiques et les \ntentatives d’accès non autorisées, en application de la politique de journalisation en vigueur \nau sein de la [ORGANIZATION_002] Assurer la surveillance en temps réel pour détecter les comportements suspects après le \ndéploiement \n4.7. Formation et sensibilisation \n \n• [LOCATION_001] régulièrement les développeurs aux meilleures pratiques en matière de \ndéveloppement sécurisé. \n• [LOCATION_002] les équipes aux cybermenaces courantes et aux vulnérabilités liées au code"
+}

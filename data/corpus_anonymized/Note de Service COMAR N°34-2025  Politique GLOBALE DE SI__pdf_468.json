@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "producer": "SAMBox 3.0.6",
+    "creator": "PDFsam Basic v5.2.0",
+    "creationdate": "",
+    "moddate": "2025-11-17T15:57:48+01:00",
+    "source": "C:\\Chatbot_SMSI\\corpus\\Note de Service COMAR N°34-2025  Politique GLOBALE DE SI..pdf",
+    "total_pages": 43,
+    "page": 36,
+    "page_label": "37"
+  },
+  "content": "Politique Globale de [ORGANIZATION_001]Information \n \n \n36 \nDocument Confidentiel. Ce document est la propriété de [ENTREPRISE]. Toute reproduction ou partage est soumise à autorisation. \n6.6.7. Gestion des vulnérabilités techniques \n \n1. Un dispositif de gestion des vulnérabilités techniques doit être défini et mis en œuvre. Ce \ndispositif doit permettre de : \na. Identifier les vulnérabilités techniques touchant aux actifs du SI, \nb. [LOCATION_001] le niveau de criticité de chaque vulnérabilité identifiée (l’évaluation doit tenir \ncompte du niveau de criticité des actifs impactés par la vulnérabilité en question), \n[PERSON_001] les vulnérabilités identifiées dans des délais raisonnables \n2. Des scans de vulnérabilités doivent être réalisés au niveau du SI au moins une fois par \nsemestre. Les failles identifiées doivent être patchées selon leur niveau de criticité et la \ncomplexité de remédiation \n3. Les mises à jour de sécurité doivent être réalisées régulièrement au niveau des applications, \nsystèmes d’exploitation, bases de données et équipements réseau \n4. La [ORGANIZATION_002] doit identifier en amont les systèmes en fin de vie (End of Life) et planifier leurs \nmigrations en conséquence \n \n6.6.8. Gestion des configurations  (Protection par \ndéfaut) \n \n5. Les configurations, des différents équipements SI doivent être formalisées, documentées, \nmises en œuvre, surveillées, révisées et aussi sauvegardées dans un référentiel spécifique. \n \n6.6.9. Suppression des informations \n \n1. Un processus doit être mis en place définissant les données devant être supprimées et quand-\nainsi que les responsabilités et les méthodes de suppression. \n2. Un outil de suppression des données doit être utilisé afin de se conformer aux exigences \nréglementaires et contractuelles relatives à la suppression d’informations. \n3. La suppression peut inclure les données relatives aux systèmes informatiques, supports \namovibles ou services cloud de la [ORGANIZATION_003]."
+}

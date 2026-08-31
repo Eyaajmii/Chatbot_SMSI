@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "producer": "SAMBox 3.0.6",
+    "creator": "PDFsam Basic v5.2.0",
+    "creationdate": "",
+    "moddate": "2025-10-31T17:24:10+01:00",
+    "source": "C:\\Chatbot_SMSI\\corpus\\Circulaire Hayett N°27-2025  PGSSI.pdf",
+    "total_pages": 14,
+    "page": 4,
+    "page_label": "5"
+  },
+  "content": "Politique de sécurité des [LOCATION_001] \n \n \n4 \n \n Suivi du document \n1.1. Version du document \n \nVersion Date Auteur(s) Suivi des modifications \n0.1 [DATE_TIME_001] [ORGANIZATION_001] Création \n1.0 [DATE_TIME_002] [PERSON_001] 1er revue  \n1.1 [DATE_TIME_003] [PERSON_002] de modification \n \n [LOCATION_002] \n2.1. [PERSON_003] et objectifs \nDans le cadre de ses activités, [PERSON_004] est amenée à stocker et à manipuler des informations sensibles \ndont la perte de disponibilité, d’intégrité ou de confidentialité pourrait avoir de graves répercussions \nsur l’organisation et sur ses clients. La protect ion de ces informations contre les menaces auxquelles \nelles sont exposées est, de ce fait, une nécessité. \nDans ce cadre, [PERSON_005] a entamé une démarche de conformité [ORGANIZATION_002] 27001 avec la mise en place d’un \nSystème de Management de la Sécurité de l’Information ([ORGANIZATION_003]) muni d’un jeu de politiques, de \nprocédures, de chartes et de manuels en sécurité de l’information. \nLe présent document constitue la politique de sécurité des agences relative aux contrôles et bonnes \npratiques cybersécurité au niveau du réseau des agences. \n2.2. Champ d’application du document \nLe présent document est applicable à toutes les agences des Assurances Hayett. \n2.3. Propriétaire \nCe document est la propriété des Assurances Hayett sous la responsabilité du [ORGANIZATION_004]. Il est supporté par \nla [ORGANIZATION_005] ([ORGANIZATION_006]) et validé par le comité de sécurité de la [ORGANIZATION_007]. \n2.4. Entrée en vigueur et revue \nCette politique entre en application à partir de sa date de validation par le comité de sécurité de la \n[ORGANIZATION_008] pour une durée indéterminée. Le [ORGANIZATION_009] est chargé de gérer les révisions du présent \ndocument, au minimum une fois tous les trois ans ou dans les cas suivants : évolution du périmètre de \nl’application de la [ORGANIZATION_010], événement exceptionnel, changement ou incident majeur, changement \nréglementaire ou normatif. \n2.5. Exceptions \nTout écart par rapport à la présente politique est remonté et justifié auprès du [ORGANIZATION_011] qui se réserve le \ndroit de le valider ou de le rejeter.  La [ORGANIZATION_012] est informée par le [ORGANIZATION_013] de toute exception."
+}

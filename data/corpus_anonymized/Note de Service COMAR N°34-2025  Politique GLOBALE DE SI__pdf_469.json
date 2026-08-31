@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "producer": "SAMBox 3.0.6",
+    "creator": "PDFsam Basic v5.2.0",
+    "creationdate": "",
+    "moddate": "2025-11-17T15:57:48+01:00",
+    "source": "C:\\Chatbot_SMSI\\corpus\\Note de Service COMAR N°34-2025  Politique GLOBALE DE SI..pdf",
+    "total_pages": 43,
+    "page": 37,
+    "page_label": "38"
+  },
+  "content": "Politique Globale de [ORGANIZATION_001]Information \n \n \n37 \nDocument Confidentiel. Ce document est la propriété de [ENTREPRISE]. Toute reproduction ou partage est soumise à autorisation. \n \n[DATE_TIME_001]. [LOCATION_001] des données \n \n1. Un processus visant à identifier les données devant être masquées et les personnes pouvant y \naccéder doit être établi au sein de la [ORGANIZATION_002]. \n2. Des techniques de « pseudonymisation » ou « d’anonymisation » doivent être mises en œuvre \nlorsque c’est nécessaire afin de masquer les données sensibles. \n \n[DATE_TIME_002]. Prévention contre la fuite des données \n \n1. Des mesures et des outils doivent être mis en place pour prévenir contre la fuite des données. \n \n[DATE_TIME_003]. Aspects liés à la journalisation \n1. Les aspects liés à la journalisation doivent être formalisés et mis en œuvre à travers une \npolitique spécifique de journalisation. Cette dernière doit traiter les aspects suivants : \na. Type d’évènements à journaliser \nb. Contenu des journaux \n[PERSON_001] de conservation \nd. [LOCATION_002] de stockage \ne. [PERSON_002] d’accès \nf. [LOCATION_003] de conservation \ng. Protection des informations journalisées \n[PERSON_003] de surveillance \ni. [ORGANIZATION_003] des horloges \n2. Un outil centralisé doit être mis en place permettant d’appliquer la politique de journalisation \net de centraliser et corréler les journaux ."
+}

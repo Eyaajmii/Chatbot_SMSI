@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "producer": "SAMBox 3.0.6",
+    "creator": "PDFsam Basic v5.2.0",
+    "creationdate": "",
+    "moddate": "2025-11-25T17:31:47+01:00",
+    "source": "C:\\Chatbot_SMSI\\corpus\\Note de service COMAR N°38-2025 Distribution de la Charte.pdf",
+    "total_pages": 16,
+    "page": 5,
+    "page_label": "6"
+  },
+  "content": "[PERSON_001] \n \n \nDocument Confidentiel. Ce document est la propriété de [ENTREPRISE]. Toute reproduction ou partage est soumise à autorisation 3 \n \n \n Suivi du document \n1.1 Version du document \nVersion Date Auteur(s) Suivi des modifications \n0.1 [DATE_TIME_001] AH Création \n1.0 [DATE_TIME_002] AH  Version de diffusion \n1.1 [DATE_TIME_003] AH Synthèse des sections \n1.2 [DATE_TIME_004] [PERSON_002], ML, AH Revue et consolidation \n1.3 [DATE_TIME_005] [ORGANIZATION_001] Consolidation \n1.4 [DATE_TIME_006] AH Consolidation des retours du service \nconformité \n1.5 [DATE_TIME_007] AH Intégration d’aspects relatifs à \nl’utilisation de l’IA \n \n [LOCATION_001] \n2.1 Objectif de la charte \nCe document a pour objectifs de définir : \n• Les règles à respecter pour l’utilisation des ressources informatiques de [ENTREPRISE], \nci-après nommées à la suite du document « la compagnie ». \n• Les recommandations pour une exploitation efficace et sûre des services offerts par la [ORGANIZATION_002]. \n• Les mesures pour assurer : \no La sécurité des données \no La disponibilité des services \n2.2 Champ d’application du document \nLa Charte Utilisateur, partie intégrante de la [ORGANIZATION_003]/[ORGANIZATION_004], s'adresse à toute la compagnie et couvre toutes \nles ressources (physiques, matérielles, logicielles, organisationnelles) liées à la gestion des \ninformations. Elle vise particulièrement : \n• Tous les utilisateurs au niveau des directions et entités de la compagnie, \n• Tous les utilisateurs au niveau du réseau des agences. \n2.3. Propriétaire \nLa présente charte, élaborée par le  [ORGANIZATION_005] et validée par le comité de sécurité est supportée par la \n[ORGANIZATION_006] ([ORGANIZATION_007]) de la compagnie. \n2.4 Entrée en vigueur et revue \nCette charte entre en application à partir de sa date de validation par le comité de sécurité  de la \ncompagnie pour une durée indéterminée. Le [ORGANIZATION_008] est chargé de gérer les révisions du présent \ndocument, au minimum une fois tous les trois ans ou dans les cas suivants : évolution du périmètre de \nl’application de la [ORGANIZATION_009], événement exceptionnel, changement ou incident majeur, changement \nréglementaire ou normatif."
+}
