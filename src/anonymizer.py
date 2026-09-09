@@ -221,8 +221,6 @@ def anonymize_documents(documents, boost_lowercase_person=True):
         if i % 20 == 0 or i == len(documents):
             print(f"  {i}/{len(documents)} documents anonymisés...")
     return documents
-
-
 if __name__ == "__main__":
     sample = "Bonjour, je m'appelle Jean Dupont. Mon email est jean.dupont@email.fr et je travaille chez COMAR&HAYETT Assurances."
     result = anonymize_text(sample)
