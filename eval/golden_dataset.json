@@ -1,0 +1,26 @@
+[
+    {
+      "question": "Quelle est la politique de classification de l'information ?",
+      "ground_truth": "Remplacez par la vraie réponse attendue, rédigée à partir de vos documents.",
+      "sources_attendues": ["politique_classification.pdf"],
+      "type": "in_scope"
+    },
+    {
+      "question": "Quels sont les rôles définis dans le SMSI ?",
+      "ground_truth": "Remplacez par la vraie réponse attendue.",
+      "sources_attendues": ["gouvernance_smsi.pdf"],
+      "type": "in_scope"
+    },
+    {
+      "question": "Quelle est la capitale de la France ?",
+      "ground_truth": null,
+      "sources_attendues": [],
+      "type": "out_of_scope"
+    },
+    {
+      "question": "Bonjour",
+      "ground_truth": null,
+      "sources_attendues": [],
+      "type": "greeting"
+    }
+]
