@@ -30,15 +30,6 @@ Si vous déployez ce PoC dans un environnement de test ou de démonstration :
 3. Restreignez l'accès réseau aux ports de l'API (`8000`) et de la base de données (`5432`).
 4. Assurez-vous que les dossiers `corpus/`, `data/` et le fichier `.env` figurent bien dans le fichier `.gitignore`.
 
----
-
-## 🚨 4. Signalement d'une vulnérabilité
-
-Ce projet étant une preuve de concept à usage interne et académique :
-- **Ne publiez jamais de faille de sécurité publiquement** dans les *Issues* GitHub.
-- Si vous identifiez une vulnérabilité ou une fuite potentielle de données sensibles, veuillez contacter directement le **Responsable de la Sécurité des Systèmes d'Information (RSSI)** de l'entreprise ou l'auteur du projet par canal interne sécurisé.
-
----
 
 ## 📅 Versions supportées
 
