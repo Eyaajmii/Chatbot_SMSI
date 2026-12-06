@@ -7,10 +7,19 @@ from src import document_service
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 @router.get("")
-def list_documents(db=Depends(get_db)):
+def list_documents(
+    db=Depends(get_db),
+    user=Depends(require_admin)
+):
     docs = liste_docs(db)
-    return [{"id": d.id, "nom_fichier": d.nom_fichier, "date_ajout": d.date_ajout} for d in docs]
-
+    return [
+        {
+            "id": d.id,
+            "nom_fichier": d.nom_fichier,
+            "date_ajout": d.date_ajout
+        }
+        for d in docs
+    ]
 @router.get("/{doc_id}/preview")
 def preview_document(doc_id: str, db=Depends(get_db)):
     docs = liste_docs(db)

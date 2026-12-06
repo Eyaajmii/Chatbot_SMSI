@@ -9,7 +9,7 @@ from src import db_service
 from src.update_index import update_faiss
 from src.pdf_converter import convertir_texte_en_pdf
 from src import document_service
-from src.anonymizer import anonymize_text
+#from src.anonymizer import anonymize_text
 def load_document(file_path):
     extension = os.path.splitext(file_path)[1].lower()
     if extension == ".pdf":
@@ -85,8 +85,8 @@ def ajouter_document(db: Session, uploaded_file_path: str, nom_fichier: str) -> 
     texte_add= load_document(uploaded_file_path)
     
     # Anonymisation avant l'indexation
-    resultat_anonymisation = anonymize_text(texte_add)
-    texte_anonymise = resultat_anonymisation["anonymized_text"]
+    #resultat_anonymisation = anonymize_text(texte_add)
+    #texte_anonymise = resultat_anonymisation["anonymized_text"]
  
     if extension in (".docx", ".txt"):
         nom_final = os.path.splitext(nom_fichier)[0] + ".pdf"
@@ -99,14 +99,14 @@ def ajouter_document(db: Session, uploaded_file_path: str, nom_fichier: str) -> 
     else:
         raise Exception("Format non supporté (formats acceptés : .pdf, .docx, .txt)")
  
-    chunks = split_text(texte_anonymise)
-    vector_ids = update_faiss(chunks, source=nom_final)
+    #chunks = split_text(texte_anonymise)
+    #vector_ids = update_faiss(chunks, source=nom_final)
  
     return db_service.add_document(
         db,
         nom_fichier=nom_final,
         chemin_fichier=destination,
-        vector_ids=vector_ids,
+        #vector_ids=vector_ids,
     )
  
  
