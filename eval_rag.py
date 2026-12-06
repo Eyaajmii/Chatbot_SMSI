@@ -49,9 +49,9 @@ def load_golden_dataset(path: str = GOLDEN_SET_PATH) -> list[dict]:
 
     [
       {
-        "question": "Quelle est la politique de classification de l'information ?",
-        "ground_truth": "La politique classe l'information en 4 niveaux : public, interne, confidentiel, secret...",
-        "sources_attendues": ["politique_classification.pdf"],
+        "question": "Quelle est ...... ?",
+        "ground_truth": ".....",
+        "sources_attendues": ["#####.pdf"],
         "type": "in_scope"
       },
       {
