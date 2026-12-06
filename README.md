@@ -122,7 +122,7 @@ npm start
 
 ## 🔒 Propriété intellectuelle & Confidentialité
 
-Ce projet a été développé dans le cadre d'un **Projet de Fin d'Études / Stage** au sein de **COMAR Assurances / Hayett**.
+Ce projet a été développé dans le cadre d'un **Projet du Stage d'été** au sein de **COMAR Assurances / Hayett**.
 
 - **Droits d'auteur :** L'ensemble du code source, de l'architecture et des travaux associés est la propriété exclusive de l'entreprise d'accueil.
 - **Usage :** Ce dépôt constitue une preuve de concept (*Proof of Concept*) destinée uniquement à un usage interne et académique (évaluation et soutenance). Toute reproduction, distribution ou exploitation commerciale sans autorisation écrite préalable est strictement interdite.
