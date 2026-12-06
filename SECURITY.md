@@ -1,4 +1,4 @@
-# 🛡️ Politique de Sécurité (`SECURITY.md`)
+# 🛡️ Politique de Sécurité
 
 Ce document décrit les mesures de sécurité mises en place dans le cadre du **Proof of Concept (PoC) Chatbot SMSI** ainsi que les règles de protection des données et de signalement des vulnérabilités.
 
